@@ -100,6 +100,7 @@ nav:
       - TP4 — Intégration et API: travaux-pratiques/tp4-integration-api.md
       - TP5 — Playwright (e2e): travaux-pratiques/tp5-playwright.md
       - TP6 — Couverture et mutation: travaux-pratiques/tp6-couverture-mutation.md
+      - TP7 — Revue et pipeline: travaux-pratiques/tp7-revue.md
   - Aide-mémoire:
       - aide-memoire/commandes.md
       - aide-memoire/avant-evaluation.md
