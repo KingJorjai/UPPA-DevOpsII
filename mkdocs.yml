@@ -98,6 +98,7 @@ nav:
       - TP2 — Tests unitaires: travaux-pratiques/tp2-tests-unitaires.md
       - TP3 — Service isolé (RGR): travaux-pratiques/tp3-service-isole.md
       - TP4 — Intégration et API: travaux-pratiques/tp4-integration-api.md
+      - TP5 — Playwright (e2e): travaux-pratiques/tp5-playwright.md
   - Aide-mémoire:
       - aide-memoire/commandes.md
       - aide-memoire/avant-evaluation.md

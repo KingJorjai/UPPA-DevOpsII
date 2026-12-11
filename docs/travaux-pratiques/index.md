@@ -12,7 +12,7 @@ Pas de réservation passée ; durée 30 à 180 minutes incluses ; pas de chevauc
 2. Compléter les tests unitaires (bornes, valeurs invalides, créneaux adjacents) et corriger les défauts révélés. → [TP2 — Tests unitaires](tp2-tests-unitaires.md)
 3. Tester le service isolé (repository simulé, horloge fixe) et démontrer le cycle Red-Green-Refactor sur la limite de trois réservations, en retirant temporairement la règle dans une copie. → [TP3 — Service isolé](tp3-service-isole.md)
 4. Tester sur base en mémoire (persistance, conflit) et les codes HTTP 201/400/404/409/204. → [TP4 — Intégration et API](tp4-integration-api.md)
-5. Automatiser les scénarios de réservation, de conflit et d'annulation en Playwright (sélecteurs accessibles, pas d'attentes fixes).
+5. Automatiser les scénarios de réservation, de conflit et d'annulation en Playwright (sélecteurs accessibles, pas d'attentes fixes). → [TP5 — Playwright](tp5-playwright.md)
 6. Générer la couverture, repérer les branches non couvertes, ajouter des tests et introduire une mutation temporaire pour vérifier leur efficacité.
 7. Revue en binôme, amélioration préservant le comportement, ESLint et pipeline.
 
