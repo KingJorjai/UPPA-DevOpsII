@@ -97,6 +97,7 @@ nav:
       - TP1 — Exploration (15 cas): travaux-pratiques/tp1-exploration.md
       - TP2 — Tests unitaires: travaux-pratiques/tp2-tests-unitaires.md
       - TP3 — Service isolé (RGR): travaux-pratiques/tp3-service-isole.md
+      - TP4 — Intégration et API: travaux-pratiques/tp4-integration-api.md
   - Aide-mémoire:
       - aide-memoire/commandes.md
       - aide-memoire/avant-evaluation.md

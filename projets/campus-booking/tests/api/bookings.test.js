@@ -1,11 +1,56 @@
-import {beforeEach,afterEach,it,expect} from 'vitest';
+import { beforeEach, afterEach, it, expect } from 'vitest';
 import request from 'supertest';
-import {createRepository} from '../../src/repository.js';
-import {createService} from '../../src/service.js';
-import {createApp} from '../../src/app.js';
-let repo,app;
-beforeEach(()=>{repo=createRepository();app=createApp(createService(repo,()=>Date.parse('2030-01-01T00:00Z')));});
-afterEach(()=>repo.close());
-it('GET salles',async()=>expect((await request(app).get('/api/rooms')).status).toBe(200));
-it.todo('tester POST nominal et invalide');
-it.todo('tester conflit et suppression');
+import { createRepository } from '../../src/repository.js';
+import { createService } from '../../src/service.js';
+import { createApp } from '../../src/app.js';
+
+let repo, app;
+beforeEach(() => { repo = createRepository(); app = createApp(createService(repo, () => Date.parse('2030-01-01T00:00Z'))); });
+afterEach(() => repo.close());
+
+const payload = (over = {}) => ({
+  roomId: 1, user: 'alice', start: '2030-01-02T09:00', end: '2030-01-02T10:00', participants: 2, ...over,
+});
+
+it('GET salles', async () => {
+  const res = await request(app).get('/api/rooms');
+  expect(res.status).toBe(200);
+  expect(res.body).toHaveLength(3);
+});
+
+it('tester POST nominal et invalide', async () => {
+  const ok = await request(app).post('/api/bookings').send(payload());
+  expect(ok.status).toBe(201);
+  expect(ok.body).toMatchObject({ roomId: 1, user: 'alice', participants: 2, cancelled: 0 });
+
+  const tropCourte = await request(app).post('/api/bookings')
+    .send(payload({ start: '2030-01-03T09:00', end: '2030-01-03T09:10' }));
+  expect(tropCourte.status).toBe(400);
+
+  const passee = await request(app).post('/api/bookings')
+    .send(payload({ start: '2029-12-31T09:00', end: '2029-12-31T10:00' }));
+  expect(passee.status).toBe(400);
+
+  const salleInconnue = await request(app).post('/api/bookings').send(payload({ roomId: 99 }));
+  expect(salleInconnue.status).toBe(404);
+});
+
+it('tester conflit et suppression', async () => {
+  const created = await request(app).post('/api/bookings').send(payload());
+  expect(created.status).toBe(201);
+
+  const conflit = await request(app).post('/api/bookings')
+    .send(payload({ user: 'bob', start: '2030-01-02T09:30', end: '2030-01-02T10:30' }));
+  expect(conflit.status).toBe(409);
+
+  const autreUtilisateur = await request(app).delete(`/api/bookings/${created.body.id}?user=bob`);
+  expect(autreUtilisateur.status).toBe(404);
+
+  const supprime = await request(app).delete(`/api/bookings/${created.body.id}?user=alice`);
+  expect(supprime.status).toBe(204);
+
+  const liste = await request(app).get('/api/bookings?user=alice');
+  expect(liste.status).toBe(200);
+  expect(liste.body).toHaveLength(1);
+  expect(liste.body[0].cancelled).toBe(1);
+});
