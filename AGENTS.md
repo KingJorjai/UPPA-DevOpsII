@@ -15,9 +15,9 @@ Sin build ni TypeScript: ESM, Node `>=22.13`. Flujo: `public/` → `src/app.js` 
 
 Rutas: `GET /api/rooms`, `GET /api/bookings?user=…`, `POST /api/bookings` (201), `DELETE /api/bookings/:id?user=…` (204); 400/404/409/413 (JSON ≤16 kb).
 
-## ⚠️ Defectos intencionales (estado al crear el repo)
+## Defectos intencionales: reproducidos TP1, corregidos TP2
 
-`pedagogie/consignes.md` exige: **no corregir antes de reproducir** y Red-Green-Refactor. Los tests upstream son amorces (`it.todo`/`test.fixme`), no fallos. En el código entregado, `src/validators.js` contradice las consignes en los bordes (verificado ejecutando): `isValidDuration` excluye 180 (consigne: 30–180 incluses), `canBook` excluye `participants == capacity` (consigne: `<=`), `overlaps` con `<=` rechaza adyacentes (consigne: semiabierto `[début, fin[`, adyacente autorizado) y `canCancel` excluye exactamente 1 h (`> 3600000` frente a «au moins une heure»). El TP2 los reproduce con tests en rojo y los corrige; las mutaciones/retiradas temporales de TP3 y TP6 se documentan pero **no se commitean**.
+`pedagogie/consignes.md` exige: **no corregir antes de reproducir** y Red-Green-Refactor. Los tests upstream eran amorces (`it.todo`/`test.fixme`), no fallos. Los 4 defectos de bornes de `src/validators.js` (180 excluida, `participants == capacity` excluido, `overlaps` con `<=` rechazando adyacentes, `canCancel > 3600000` excluyendo exactamente 1 h) quedaron reproducidos en TP1 (`rendus/tp1-cas-exploratoires.md`, 15 cas) y **corregidos en TP2** con tests unitarios en rojo→verde: no reintroducir comparaciones estrictas en esas bornes. Las mutaciones/retiradas temporales de TP3 y TP6 se documentan pero **no se commitean**.
 
 Reglas: sin pasado; 08:00–20:00 UTC mismo día; formato exacto `YYYY-MM-DDTHH:mm` UTC; máx. 3 activas/usuario («activa» = no cancelada y `end > now`); cancelar marca `cancelled=1`, conserva la fila. Sin auth real: solo datos ficticios, nunca exponer a Internet ni testear sobre la BD compartida.
 

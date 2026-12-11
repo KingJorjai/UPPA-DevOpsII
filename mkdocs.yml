@@ -95,6 +95,7 @@ nav:
   - Travaux pratiques:
       - travaux-pratiques/index.md
       - TP1 — Exploration (15 cas): travaux-pratiques/tp1-exploration.md
+      - TP2 — Tests unitaires: travaux-pratiques/tp2-tests-unitaires.md
   - Aide-mémoire:
       - aide-memoire/commandes.md
       - aide-memoire/avant-evaluation.md
