@@ -1,10 +1,10 @@
-# TP5 — Scénarios Playwright (réservation, conflit, annulation)
+# TP5 : Scénarios Playwright (réservation, conflit, annulation)
 
 **Consigne 5** : automatiser les scénarios de réservation, de conflit et d'annulation, avec les sélecteurs accessibles et en évitant les attentes fixes.
 
 ## Procédure
 
-Les trois `test.fixme` de `tests/e2e/booking.spec.js` sont remplacés par des scénarios réels (le test « affiche le formulaire » fourni est conservé). Le serveur de test est celui de `tests/e2e/server.js` (SQLite en mémoire, port **3110**, `workers: 1`) démarré par `playwright.config.js` — jamais le serveur de développement sur 3000.
+Les trois `test.fixme` de `tests/e2e/booking.spec.js` sont remplacés par des scénarios réels (le test « affiche le formulaire » fourni est conservé). Le serveur de test est celui de `tests/e2e/server.js` (SQLite en mémoire, port **3110**, `workers: 1`) démarré par `playwright.config.js`, jamais le serveur de développement sur 3000.
 
 - **Sélecteurs accessibles uniquement** : `getByLabel` sur les libellés du formulaire (« Identifiant », « Début (UTC) », « Fin (UTC) », « Participants », « Salle »), `getByRole('button', { name: 'Réserver' })`, `getByRole('status')` pour le message de résultat, et le bouton « Annuler » dans la ligne de la réservation.
 - **Aucune attente fixe** : pas de `waitForTimeout` ; toutes les vérifications sont des assertions Playwright auto-attendantes (`toHaveText`, `toContainText`, `toHaveCount`) sur le statut ou la liste.

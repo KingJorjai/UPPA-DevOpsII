@@ -1,12 +1,12 @@
-# DevOps II — M1 SIGLIS (UPPA)
+# DevOps II : M1 SIGLIS (UPPA)
 
 Repo de la asignatura DevOps II (Tests et qualité logicielle), organizado en tres pilares: `theorie/` (materiales originales UPPA, no reescribir), `projets/` (trabajos/proyectos, código real) y `docs/` (fuente MkDocs publicada, documentación derivada). Estilo inspirado en `~/Documents/SRDSI`. Nombres de carpeta propios en francés (slugs sin acentos); estándares `src`, `tests`, `public`, `docs`, `scripts` en inglés.
 
 ## Mapa
 
-- `projets/campus-booking/` — único proyecto ejecutable: app CampusBooking (JS vanilla + Express 5 + SQLite integrado Node 22), tests, Docker. **Todos los comandos npm/docker desde ahí.** Su `.github/workflows/ci.yml` upstream se migró a la raíz: `.github/workflows/qualite.yml` (con `working-directory: projets/campus-booking`); no recrear CI anidada.
-- `theorie/chapitre-1-tests-et-qualite-logicielle/` — PDF del capítulo 1. `projets/campus-booking/pedagogie/` — consignes TP + ficha S1.
-- `docs/` — sitio MkDocs Material (`mkdocs.yml` raíz, `requirements.txt`): toda página nueva debe entrar en `nav` o `--strict` falla.
+- `projets/campus-booking/` (único proyecto ejecutable): app CampusBooking (JS vanilla + Express 5 + SQLite integrado Node 22), tests, Docker. **Todos los comandos npm/docker desde ahí.** Su `.github/workflows/ci.yml` upstream se migró a la raíz: `.github/workflows/qualite.yml` (con `working-directory: projets/campus-booking`); no recrear CI anidada.
+- `theorie/chapitre-1-tests-et-qualite-logicielle/` : PDF del capítulo 1. `projets/campus-booking/pedagogie/` : consignes TP + ficha S1.
+- `docs/` : sitio MkDocs Material (`mkdocs.yml` raíz, `requirements.txt`): toda página nueva debe entrar en `nav` o `--strict` falla.
 - Origen upstream del código: `git.univ-pau.fr:clouber1/campus-booking.git` commit `dd67f900f0a22adfbcf515392aa01c370a3221f2` (ver `NOTICE`; rama, licencia y PDFs del curso excluidos de la CC BY-NC-SA 4.0 propia en `LICENSE`).
 
 ## Proyecto CampusBooking
@@ -44,8 +44,8 @@ Docker/VM (en el proyecto): `cp .env.example .env` (`BIND_IP=127.0.0.1` por defe
 
 Docs (raíz): `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && bash scripts/prepare_docs_assets.sh && .venv/bin/mkdocs serve` · verificación `.venv/bin/mkdocs build --strict`. Nunca editar `docs/assets/` (generado e ignorado, estilo SRDSI): el script copia los PDF de `theorie/`/`pedagogie/` a `docs/assets/pdf/` y renderiza las diapositivas con `pdftoppm` a `docs/assets/img/slides/`; las páginas de teoría enlazan con `#page=N` y botones `{ .md-button }`. Pages vía Actions (`.github/workflows/docs.yml` corre el script antes de construir; source debe ser GitHub Actions).
 
-Informes LaTeX: plantilla vendorizada en `latex/` (texUPPA adaptada a pandoc: `artuppa.cls`+`UPPAheader`/`UPPAstyle`/`Ucolors`, logo couleur; ver `latex/README.md` — `thesuppa` descartada por incompatible con TeX Live 2026). Cada informe = carpeta con `informe.md` (YAML title/subtitle/author/date/lang, títulos numerados a mano como en SRDSI) + `img/` + `Makefile` (`TEXINPUTS` absoluto entrecomillado → `pandoc --pdf-engine=pdflatex -V documentclass=artuppa --toc`, sin `--number-sections`); se commitea el `informe.pdf`, nunca los auxiliares ni el `.tex` intermedio. Ejemplo compilado: `latex/exemples/rapport-campusbooking/`.
+Informes LaTeX: plantilla vendorizada en `latex/` (texUPPA adaptada a pandoc: `artuppa.cls`+`UPPAheader`/`UPPAstyle`/`Ucolors`, logo couleur; ver `latex/README.md`, `thesuppa` descartada por incompatible con TeX Live 2026). Cada informe = carpeta con `informe.md` (YAML title/subtitle/author/date/lang, títulos numerados a mano como en SRDSI) + `img/` + `Makefile` (`TEXINPUTS` absoluto entrecomillado → `pandoc --pdf-engine=pdflatex -V documentclass=artuppa --toc`, sin `--number-sections`); se commitea el `informe.pdf`, nunca los auxiliares ni el `.tex` intermedio. Ejemplo compilado: `latex/exemples/rapport-campusbooking/`.
 
 ## Convenciones
 
-Código, mensajes, tests y docs del curso en **francés**; mantenerlo. No commitear `.env`, `node_modules/`, `data/`, `coverage/`, `playwright-report/`, `.venv/`, `site/`. Orden de lectura: `projets/campus-booking/README.md` → `pedagogie/consignes.md` → `package.json` → el `src/*` responsable (ficha S1: qué capa testear). GitHub: repo público `KingJorjai/UPPA-DevOpsII`, rama `main`.
+Código, mensajes, tests y docs del curso en **francés**; mantenerlo. Sección Evaluation de Moodle vacía (confirmado 2026-12-11): no hay entrega formal de informe, los TP se evalúan sobre el trabajo en sesión; no hay binôme constituido, no inventar un nombre en el TP7. No commitear `.env`, `node_modules/`, `data/`, `coverage/`, `playwright-report/`, `.venv/`, `site/`. Orden de lectura: `projets/campus-booking/README.md` → `pedagogie/consignes.md` → `package.json` → el `src/*` responsable (ficha S1: qué capa testear). GitHub: repo público `KingJorjai/UPPA-DevOpsII`, rama `main`.

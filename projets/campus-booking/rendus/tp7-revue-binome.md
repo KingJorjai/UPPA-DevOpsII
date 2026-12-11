@@ -1,8 +1,8 @@
-# TP7 — Revue en binôme et amélioration préservant le comportement
+# TP7 : Revue en binôme et amélioration préservant le comportement
 
 Consigne 7 de `pedagogie/consignes.md` : réaliser une revue en binôme et proposer une amélioration qui préserve le comportement ; exécuter ESLint et le pipeline.
 
-> **Binôme : à compléter** (nom du/de la partenaire de revue). La grille ci-dessous est prête à être conduite en binôme ; elle n'invente aucun avis attribué à un partenaire.
+> **Binôme : aucun.** Aucun partenaire n'a été constitué pour cette UE. La grille ci-dessous a été appliquée en auto-revue ; elle n'invente aucun avis attribué à un partenaire.
 
 ## Grille de revue utilisée
 
@@ -14,7 +14,7 @@ Consigne 7 de `pedagogie/consignes.md` : réaliser une revue en binôme et propo
 
 ### Lisibilité (point de revue principal)
 
-- [x] `src/validators.js` livré en une-ligne par fonction : les comparaisons de bornes — le cœur des défauts des TP1/TP2 — étaient difficiles à relire et à différer en revue.
+- [x] `src/validators.js` livré en une ligne par fonction : les comparaisons de bornes étaient difficiles à relire et à différer en revue.
 - [x] `src/service.js` et `src/repository.js` gardent le même style compact : **proposition suivante** (même traitement, en gardant les tests verts à chaque pas), non appliquée ici pour limiter le diff du TP7 à un seul fichier.
 
 ### Tests et pipeline

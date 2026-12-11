@@ -1,6 +1,6 @@
 # Modèle de rapport LaTeX (UPPA)
 
-Les rapports de travaux pratiques et de projets du cours se rédigent en Markdown et se compilent en PDF avec pandoc + pdflatex, exactement comme les informes de SRDSI avec la plantilla de l'EHU : la source versionnée est le `informe.md`, le `.tex` intermédiaire n'est jamais commité, et le `informe.pdf` généré est versionné comme livrable.
+Les rapports de travaux pratiques et de projets du cours se rédigent en Markdown et se compilent en PDF avec pandoc + pdflatex, comme les informes de SRDSI avec la plantilla de l'EHU : la source versionnée est le `informe.md`, le `.tex` intermédiaire n'est jamais commité, et le `informe.pdf` généré est versionné comme livrable.
 
 [:material-file-pdf-box: Rapport d'exemple compilé (PDF)](../assets/pdf/rapport-exemple-campusbooking.pdf){ .md-button }
 [:material-code-braces: Dossier latex/ du dépôt](https://github.com/KingJorjai/UPPA-DevOpsII/tree/main/latex){ .md-button }

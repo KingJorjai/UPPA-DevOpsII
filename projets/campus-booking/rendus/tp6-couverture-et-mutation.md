@@ -1,4 +1,4 @@
-# TP6 — Couverture et mutation temporaire
+# TP6 : Couverture et mutation temporaire
 
 Consigne 6 de `pedagogie/consignes.md` : générer la couverture, repérer des branches non couvertes, ajouter des tests avec assertions pertinentes et introduire une mutation temporaire pour vérifier leur efficacité.
 
@@ -14,9 +14,9 @@ All files      |   91.83 |    94.52 |   96.42 |   91.83 |
 
 Branches/lignes non couvertes identifiées :
 
-- `app.js:16-23` — tout le handler d'erreurs au-delà de `DomainError` : **413** (corps trop volumineux), **400** JSON invalide, **500** erreur interne (`console.error`).
-- `repository.js` — la fonction `reset()` jamais appelée par les tests (91,66 % de fonctions).
-- `service.js:10,16,18` — branches partielles : entrée non objet (`book(null)`/chaîne), `roomId` non entier, capacité refusée au niveau service unitaire.
+- `app.js:16-23` : tout le handler d'erreurs au-delà de `DomainError` : **413** (corps trop volumineux), **400** JSON invalide, **500** erreur interne (`console.error`).
+- `repository.js` : la fonction `reset()` jamais appelée par les tests (91,66 % de fonctions).
+- `service.js:10,16,18` : branches partielles : entrée non objet (`book(null)`/chaîne), `roomId` non entier, capacité refusée au niveau service unitaire.
 
 ## Tests ajoutés (assertions pertinentes, pas de simples appels)
 
@@ -51,8 +51,8 @@ Mutation **relationnelle** sur `src/validators.js`, uniquement dans l'arbre de t
 +export const overlaps = (aStart, aEnd, bStart, bEnd) => aStart <= bEnd && bStart <= aEnd;
 ```
 
-Résultat observé : `npm run test:unit` → `Tests 1 failed | 14 passed (15)`. Le seul échec est le test d'adjacence du TP2 (`overlaps(0, h, h, 2h)` attendu `false`, reçu `true`) : le mutant est **tué**, et par exactement le test écrit pour cette borne. La mutation est ensuite réverted (`git diff` sur `validators.js` vide, suite complète 25/25 verte) : elle ne fait pas partie du commit.
+Résultat observé : `npm run test:unit` → `Tests 1 failed | 14 passed (15)`. Le seul échec est le test d'adjacence du TP2 (`overlaps(0, h, h, 2h)` attendu `false`, reçu `true`) : le mutant est **tué** par le test écrit pour cette borne. La mutation est ensuite réverted (`git diff` sur `validators.js` vide, suite complète 25/25 verte) : elle ne fait pas partie du commit.
 
 ## Limite honnête
 
-100 % de lignes/branches sur les 4 fichiers instrumentés ne prouve pas l'absence de défauts : la couverture mesure le code *exercé*, pas la qualité des assertions. C'est précisément pour cela que chaque test ajouté ci-dessus vérifie un statut **et** un corps/message, et que la mutation a été nécessaire pour démontrer que la borne d'adjacence est réellement verrouillée.
+100 % de lignes/branches sur les 4 fichiers instrumentés ne prouve pas l'absence de défauts : la couverture mesure le code *exercé*, pas la qualité des assertions. Chaque test ajouté ci-dessus vérifie un statut **et** un corps/message. La mutation a été nécessaire pour démontrer que la borne d'adjacence est verrouillée.

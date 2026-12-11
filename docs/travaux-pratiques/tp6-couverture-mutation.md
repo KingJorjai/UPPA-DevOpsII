@@ -1,4 +1,4 @@
-# TP6 — Couverture et mutation
+# TP6 : Couverture et mutation
 
 **Consigne 6** : générer la couverture, repérer les branches non couvertes, ajouter des tests avec assertions pertinentes et introduire une mutation temporaire pour vérifier leur efficacité.
 
@@ -19,6 +19,6 @@ Tests 25 passed (25)
 
 ## Mutation temporaire
 
-Mutation relationnelle sur `overlaps` (`<` → `<=`, l'ancien défaut du TP1) appliquée localement puis annulée : `npm run test:unit` → **1 failed | 14 passed**, seul le test d'adjacence du TP2 échoue — le mutant est tué par le test écrit pour cette borne. Après revert, la suite complète est verte et `git diff` sur `validators.js` est vide : la mutation n'est pas committée.
+Mutation relationnelle sur `overlaps` (`<` → `<=`, l'ancien défaut du TP1) appliquée localement puis annulée : `npm run test:unit` → **1 failed | 14 passed**, seul le test d'adjacence du TP2 échoue, le mutant est tué par le test écrit pour cette borne. Après revert, la suite complète est verte et `git diff` sur `validators.js` est vide : la mutation n'est pas committée.
 
 Compte rendu complet : [`projets/campus-booking/rendus/tp6-couverture-et-mutation.md`](https://github.com/KingJorjai/UPPA-DevOpsII/blob/main/projets/campus-booking/rendus/tp6-couverture-et-mutation.md). La couverture mesure le code exercé, pas l'absence de défauts : d'où les assertions sur les corps de réponse et la mutation de vérification.

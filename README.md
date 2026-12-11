@@ -5,11 +5,11 @@
   <a href="LICENSE"><img alt="Licence CC BY-NC-SA 4.0" src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey?style=for-the-badge&logo=creativecommons&logoColor=white"></a>
 </p>
 
-<h1 align="center">UPPA — DevOps II</h1>
+<h1 align="center">UPPA, DevOps II</h1>
 
 <p align="center">
   Théorie, travaux pratiques résolus et documentation en ligne du cours
-  <strong>DevOps II — Tests et qualité logicielle</strong>
+  <strong>DevOps II, Tests et qualité logicielle</strong>
   (Master 1 SIGLIS, Université de Pau et des Pays de l'Adour).
 </p>
 
@@ -22,11 +22,11 @@
 
 ## Contenu du dépôt
 
-- `theorie/` — supports originaux de l'UPPA (source de vérité).
-- `projets/campus-booking/` — le projet des TP : code, tests, consignes, comptes rendus (`rendus/`), déploiement VM.
-- `docs/` — source du site MkDocs publié (documentation dérivée).
-- `latex/` — modèle de rapport LaTeX UPPA (classe `artuppa` vendorizada de texUPPA, adaptée à pandoc) et exemple compilé ; chaîne `informe.md → informe.pdf` comme en SRDSI.
-- `mkdocs.yml`, `requirements.txt` — construction du site ; `.github/workflows/` — CI qualité et publication GitHub Pages.
+- `theorie/` : supports originaux de l'UPPA (source de vérité).
+- `projets/campus-booking/` : le projet des TP : code, tests, consignes, comptes rendus (`rendus/`), déploiement VM.
+- `docs/` : source du site MkDocs publié (documentation dérivée).
+- `latex/` : modèle de rapport LaTeX UPPA (classe `artuppa` vendorizada de texUPPA, adaptée à pandoc) et exemple compilé ; chaîne `informe.md → informe.pdf` comme en SRDSI.
+- `mkdocs.yml`, `requirements.txt` : construction du site ; `.github/workflows/`, CI qualité et publication GitHub Pages.
 
 ## Développement local
 

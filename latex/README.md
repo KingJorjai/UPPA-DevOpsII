@@ -1,4 +1,4 @@
-# Modèle de rapport LaTeX UPPA — DevOps II
+# Modèle de rapport LaTeX UPPA : DevOps II
 
 Chaîne de production des rapports de travaux pratiques et de projets du cours DevOps II (Master 1 SIGLIS, UPPA), sur le même principe qu'en SRDSI (EHU) :
 
@@ -44,7 +44,7 @@ Les titres numérotés sont écrits dans le Markdown (`# 1. Introduction`, comme
 
 (le `:` final de `TEXINPUTS` conserve les chemins système par défaut ; sans lui, `article.cls` devient introuvable).
 
-Métadonnées dans le YAML du `.md` — la classe les met en forme sur la page de titre (logo, titre, sous-titre, auteur, date) et en en-tête/pied de page :
+Métadonnées dans le YAML du `.md`, la classe les met en forme sur la page de titre (logo, titre, sous-titre, auteur, date) et en en-tête/pied de page :
 
 ```yaml
 ---
@@ -63,7 +63,7 @@ Exemple complet et compilé : [`exemples/rapport-campusbooking/`](exemples/rappo
 
 ## Références
 
-- texUPPA — <https://git.univ-pau.fr/ccombier/texuppa> (LPPL ; classes de Germain Vallverdu, 2014)
-- Charte graphique UPPA 2021 — <https://organisation.univ-pau.fr/fr/decouvrir-l-uppa/charte-graphique.html>
-- Mémoires de master à l'UPPA (la bibliothèque ne fournit que des feuilles de style Word/LibreOffice) — <https://bibliotheques.univ-pau.fr/en/research-support/your-dissertation.html>
-- Recommandations de rédaction/redaction (ED-SEA, UPPA) — <https://ed-sea.univ-pau.fr/fr/pendant-la-these/rediger-sa-these.html>
+- texUPPA : <https://git.univ-pau.fr/ccombier/texuppa> (LPPL ; classes de Germain Vallverdu, 2014)
+- Charte graphique UPPA 2021 : <https://organisation.univ-pau.fr/fr/decouvrir-l-uppa/charte-graphique.html>
+- Mémoires de master à l'UPPA (la bibliothèque ne fournit que des feuilles de style Word/LibreOffice) : <https://bibliotheques.univ-pau.fr/en/research-support/your-dissertation.html>
+- Recommandations de rédaction/redaction (ED-SEA, UPPA) : <https://ed-sea.univ-pau.fr/fr/pendant-la-these/rediger-sa-these.html>

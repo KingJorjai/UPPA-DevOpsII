@@ -1,8 +1,8 @@
 # Programme
 
-Source : première diapositive du support « Tests et qualité logicielle — Chapitre 1 » (`theorie/chapitre-1-tests-et-qualite-logicielle/QualiteLogicielleChapitre1-1.pdf`).
+Source : première diapositive du support « Tests et qualité logicielle, Chapitre 1 » (`theorie/chapitre-1-tests-et-qualite-logicielle/QualiteLogicielleChapitre1-1.pdf`).
 
-- **Durée : 12 h** — 4,5 h de cours magistral, 4,5 h de travaux dirigés, 3 h de travaux pratiques.
+- **Durée : 12 h.** 4,5 h de cours magistral, 4,5 h de travaux dirigés, 3 h de travaux pratiques.
 - **Continuité** du cours de DevOps I.
 - **Objectifs :**
 

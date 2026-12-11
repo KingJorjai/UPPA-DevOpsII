@@ -1,4 +1,4 @@
-# Avant l'évaluation — checklist
+# Avant l'évaluation : checklist
 
 ## Pipeline CampusBooking (dans cet ordre, comme la CI)
 

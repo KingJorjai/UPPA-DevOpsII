@@ -1,4 +1,4 @@
-# UPPA DevOps II — Documentation
+# UPPA DevOps II : Documentation
 
 Documentation du cours **DevOps II : Tests et qualité logicielle** (Master 1 SIGLIS, Université de Pau et des Pays de l'Adour). Elle réunit la théorie du chapitre 1, les travaux pratiques résolus sur l'application CampusBooking et les commandes utiles.
 
@@ -10,7 +10,7 @@ Documentation du cours **DevOps II : Tests et qualité logicielle** (Master 1 SI
 
     [:octicons-arrow-right-24: Aller à l'aide-mémoire](aide-memoire/commandes.md)
 
-- :material-flask-outline: **Théorie — qualité logicielle**
+- :material-flask-outline: **Théorie : qualité logicielle**
 
     Pourquoi tester, le coût des défaillances, la dette technique et la pyramide de tests.
 

@@ -1,4 +1,4 @@
-# TP1 — Exploration : 15 cas (entrées, attendu, observé)
+# TP1 : Exploration, 15 cas (entrées, attendu, observé)
 
 Consigne 1 de `pedagogie/consignes.md` : explorer l'application et rédiger 15 cas avec entrées, attendu, observé. **Aucun défaut n'est corrigé dans ce TP** : les écarts ci-dessous sont les défauts à reproduire par des tests dans le TP2 (cycle Red-Green-Refactor).
 
@@ -28,5 +28,5 @@ Cas exécutés directement contre le service (`createService`) avec un repositor
 
 ## Synthèse
 
-- **11 cas conformes**, **4 défauts de bornes** reproduits : cas 05 (durée 180), 07 (participants == capacité), 10 (créneaux adjacents), 12 (annulation à exactement 1 h). Tous les quatre sont des comparaisons strictes (`<` / `>`) appliquées à des bornes que les consignes déclarent incluses — le motif est homogène et se corrige dans `src/validators.js`.
+- **11 cas conformes**, **4 défauts de bornes** reproduits : cas 05 (durée 180), 07 (participants == capacité), 10 (créneaux adjacents), 12 (annulation à exactement 1 h). Tous les quatre sont des comparaisons strictes (`<` / `>`) appliquées à des bornes que les consignes déclarent incluses : le motif est homogène et se corrige dans `src/validators.js`.
 - Le TP2 transforme ces cas en tests unitaires (rouge), corrige `validators.js`, puis relance (vert). Voir le compte rendu du TP2.

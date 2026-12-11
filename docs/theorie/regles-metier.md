@@ -16,7 +16,7 @@ Source : [`pedagogie/consignes.md`](https://github.com/KingJorjai/UPPA-DevOpsII/
 
 - Une réservation **active** est non annulée et non terminée (`end > now`).
 - Annuler ne supprime pas la ligne : le dépôt la marque `cancelled=1` et la conserve ; elle réapparaît dans la liste de l'utilisateur avec le statut « annulée », sans bouton d'annulation.
-- Les dates échangées avec l'API suivent exactement le format `YYYY-MM-DDTHH:mm` en UTC (simplification pédagogique assumée) ; `parseSlot` rejette les secondes, les zones explicites et les dates impossibles.
+- Les dates échangées avec l'API suivent le format `YYYY-MM-DDTHH:mm` en UTC (simplification pédagogique assumée) ; `parseSlot` rejette les secondes, les zones explicites et les dates impossibles.
 
 ## Codes HTTP attendus
 

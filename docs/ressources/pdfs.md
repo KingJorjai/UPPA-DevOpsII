@@ -6,8 +6,8 @@ Les copies servies par ce site sont générées dans `docs/assets/pdf/` par [`sc
 
 | Document | Contenu | PDF servi par le site |
 | --- | --- | --- |
-| Tests et qualité logicielle — Chapitre 1 | Pourquoi tester, défaillances célèbres, pyramide de tests, modalités (12 h, QCM + TP notés) | [chapitre-1-tests-et-qualite-logicielle.pdf](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf) — original : `theorie/chapitre-1-tests-et-qualite-logicielle/QualiteLogicielleChapitre1-1.pdf` |
-| Fiche S1 — CampusBooking, architecture et arborescence | Composants, flux d'une réservation, correspondance fichier → périmètre de test, routes API | [fiche-s1-architecture-campusbooking.pdf](../assets/pdf/fiche-s1-architecture-campusbooking.pdf) — original : `projets/campus-booking/pedagogie/S1_Fiche_Architecture_CampusBooking.pdf` |
+| Tests et qualité logicielle : Chapitre 1 | Pourquoi tester, défaillances célèbres, pyramide de tests, modalités (12 h, QCM + TP notés) | [chapitre-1-tests-et-qualite-logicielle.pdf](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf), original : `theorie/chapitre-1-tests-et-qualite-logicielle/QualiteLogicielleChapitre1-1.pdf` |
+| Fiche S1 : CampusBooking, architecture et arborescence | Composants, flux d'une réservation, correspondance fichier → périmètre de test, routes API | [fiche-s1-architecture-campusbooking.pdf](../assets/pdf/fiche-s1-architecture-campusbooking.pdf), original : `projets/campus-booking/pedagogie/S1_Fiche_Architecture_CampusBooking.pdf` |
 | Consignes des travaux pratiques | Les 7 TP et les règles métier | [consignes.md sur GitHub](https://github.com/KingJorjai/UPPA-DevOpsII/blob/main/projets/campus-booking/pedagogie/consignes.md) |
 
 Les résumés rédigés pour ce site sont dans [Théorie](../theorie/index.md), avec les images des diapositives originales ([pyramide](../theorie/pyramide-de-tests.md), [défaillances](../theorie/qualite-logicielle.md)) et des liens précis `#page=N` vers chaque support.

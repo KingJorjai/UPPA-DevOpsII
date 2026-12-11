@@ -1,5 +1,5 @@
 ---
-title: "Tests et qualité logicielle — synthèse des travaux pratiques CampusBooking"
+title: "Tests et qualité logicielle, synthèse des travaux pratiques CampusBooking"
 subtitle: "UE DevOps II · Master 1 SIGLIS · Université de Pau et des Pays de l'Adour"
 author:
   - Jorge Arévalo Fernández
@@ -12,9 +12,9 @@ header-includes: |
 
 # 1. Introduction
 
-Ce rapport synthétise les sept travaux pratiques de l'unité d'enseignement **DevOps II — Tests et qualité logicielle** (Master 1 SIGLIS, UPPA), réalisés sur l'application pédagogique CampusBooking : réservation de salles en JavaScript vanilla, Express 5 et SQLite intégré à Node.js 22.
+Ce rapport synthétise les sept travaux pratiques de l'unité d'enseignement **DevOps II, Tests et qualité logicielle** (Master 1 SIGLIS, UPPA), réalisés sur l'application pédagogique CampusBooking : réservation de salles en JavaScript vanilla, Express 5 et SQLite intégré à Node.js 22.
 
-La démarche suit le cycle imposé par les consignes : explorer et reproduire avant de corriger, tester par périmètres (unitaires, intégration, API, bout en bout), vérifier l'efficacité des tests par la couverture et une mutation temporaire, puis relire en binôme. L'objectif du cours — comprendre les enjeux de la qualité logicielle et savoir mettre en œuvre les différents niveaux de tests — structure chaque étape.
+La démarche suit le cycle imposé par les consignes : explorer et reproduire avant de corriger, tester par périmètres (unitaires, intégration, API, bout en bout), vérifier l'efficacité des tests par la couverture et une mutation temporaire, puis relire en binôme. L'objectif du cours, comprendre les enjeux de la qualité logicielle et savoir mettre en œuvre les différents niveaux de tests, structure chaque étape.
 
 # 2. Architecture et stratégie de tests
 
@@ -39,7 +39,7 @@ Quinze cas ont été exécutés contre le service avec une horloge fixe et une b
 
 ## 3.2. Rouge, vert, refactor (TP2 et TP3)
 
-Chaque défaut a d'abord été transformé en test unitaire en échec — exactement quatre échecs, correspondant aux quatre défauts — puis corrigé par le changement minimal d'une comparaison dans `src/validators.js`. Le service a ensuite été testé isolément derrière un repository simulé ; retirer temporairement la règle « trois réservations actives maximum » dans une copie a fait échouer uniquement le test de cette règle, démontrant le cycle Red-Green-Refactor sans toucher au dépôt.
+Chaque défaut a d'abord été transformé en test unitaire en échec (quatre échecs, un par défaut), puis corrigé par le changement minimal d'une comparaison dans `src/validators.js`. Le service a ensuite été testé isolément derrière un repository simulé ; retirer temporairement la règle « trois réservations actives maximum » dans une copie a fait échouer uniquement le test de cette règle, démontrant le cycle Red-Green-Refactor sans toucher au dépôt.
 
 ## 3.3. Persistance, HTTP et bout en bout (TP4 et TP5)
 
@@ -58,18 +58,18 @@ Les tests d'intégration relisent les réservations en base après écriture et 
 
 ## 4.2. Couverture et mutation (TP6)
 
-Après ajout de tests dirigés sur les branches non couvertes (handler d'erreurs 400/413/500, `reset()`, entrées invalides du service), la couverture des quatre fichiers instrumentés atteint 100 % de lignes et de branches, avec 25 tests Vitest verts. Une mutation temporaire de `overlaps` (retour à `<=`) a ensuite été tuée par le seul test d'adjacence écrit au TP2 — preuve que ce test verrouille réellement la borne — avant d'être annulée.
+Après ajout de tests dirigés sur les branches non couvertes (handler d'erreurs 400/413/500, `reset()`, entrées invalides du service), la couverture des quatre fichiers instrumentés atteint 100 % de lignes et de branches, avec 25 tests Vitest verts. Une mutation temporaire de `overlaps` (retour à `<=`) a ensuite été tuée par le seul test d'adjacence écrit au TP2, preuve que ce test verrouille réellement la borne, avant d'être annulée.
 
 ## 4.3. Revue et pipeline (TP7)
 
-Une grille de revue a été établie (bornes explicites, assertions sur les corps de réponse, périmètres respectés, aucune mutation commitée) et une amélioration préservant le comportement a été appliquée : la réécriture lisible de `src/validators.js`, à mesures identiques (lint vert, 25 tests verts, couverture 100 %). Le pipeline complet — lint, couverture, installation Chromium, tests de bout en bout — est rejoué par la CI du dépôt à chaque commit.
+Une grille de revue a été établie (bornes explicites, assertions sur les corps de réponse, périmètres respectés, aucune mutation commitée) et une amélioration préservant le comportement a été appliquée : la réécriture lisible de `src/validators.js`, à mesures identiques (lint vert, 25 tests verts, couverture 100 %). Le pipeline complet, lint, couverture, installation Chromium, tests de bout en bout, est rejoué par la CI du dépôt à chaque commit.
 
 # 5. Conclusion et limites
 
-Les travaux pratiques montrent qu'une stratégie de tests par périmètres, construite sur des défauts d'abord reproduits puis verrouillés par des tests, transforme des règles métier floues à la lecture en bornes précises et vérifiées. Les limites restantes sont connues : la revue en binôme reste à signer par le partenaire (nom à compléter dans le compte rendu du TP7), les scénarios Playwright sont validés par le pipeline continu plutôt que sur le poste de développement, et la couverture à 100 % mesure le code exercé — pas l'absence de défauts, comme la mutation l'a rappelé.
+Les travaux pratiques montrent qu'une stratégie de tests par périmètres, construite sur des défauts d'abord reproduits puis verrouillés par des tests, transforme des règles métier floues à la lecture en bornes précises et vérifiées. Les limites restantes sont connues : aucun binôme n'a été constitué, la revue du TP7 a donc été appliquée en auto-revue ; les scénarios Playwright sont validés par le pipeline continu plutôt que sur le poste de développement ; et la couverture à 100 % mesure le code exercé, pas l'absence de défauts, comme la mutation l'a rappelé.
 
 # Références
 
-- Université de Pau et des Pays de l'Adour, *Tests et qualité logicielle — Chapitre 1* (défaillances célèbres, pyramide de tests de Martin Fowler, modalités du cours).
-- Université de Pau et des Pays de l'Adour, *Fiche S1 — CampusBooking : architecture et arborescence*.
+- Université de Pau et des Pays de l'Adour, *Tests et qualité logicielle : Chapitre 1* (défaillances célèbres, pyramide de tests de Martin Fowler, modalités du cours).
+- Université de Pau et des Pays de l'Adour, *Fiche S1 : CampusBooking, architecture et arborescence*.
 - Consignes des travaux pratiques, `projets/campus-booking/pedagogie/consignes.md`, et comptes rendus `projets/campus-booking/rendus/`.

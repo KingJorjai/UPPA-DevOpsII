@@ -2,13 +2,13 @@
 
 Source : chapitre 1 « Tests et qualité logicielle ».
 
-[:material-file-pdf-box: Support original — chapitre 1 (PDF)](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf){ .md-button }
+[:material-file-pdf-box: Support original : chapitre 1 (PDF)](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf){ .md-button }
 
 ## Des systèmes qui tombent en panne
 
 Les systèmes logiciels peuvent tomber en panne, parfois discrètement, parfois de façon catastrophique. Les tests ne sont pas un luxe : ils protègent contre des centaines d'heures perdues et des millions d'euros perdus.
 
-### Des défaillances célèbres — réelles, coûteuses, évitables
+### Des défaillances célèbres : réelles, coûteuses, évitables
 
 | Cas | Cause identifiée dans le support | Coût |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Chaque cas est une diapositive du support : [Ariane 5](../assets/pdf/chapitre-1-
 
 ![Diapositive originale : défaillance d'Ariane 5 (module réutilisé jamais retesté, 370 millions €)](../assets/img/slides/ariane-5.png){ width=90% }
 
-*Diapositive originale — [chapitre 1, p. 5](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf#page=5).*
+*Diapositive originale : [chapitre 1, p. 5](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf#page=5).*
 
 ### Les leçons du chapitre
 
@@ -38,7 +38,7 @@ Tester, ce n'est pas uniquement détecter les bugs : c'est **maîtriser les risq
 
 ![Diapositive originale : enjeux industriels, qualité et dette technique](../assets/img/slides/enjeux-industriels.png){ width=90% }
 
-*Diapositive originale — [chapitre 1, p. 11](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf#page=11).*
+*Diapositive originale : [chapitre 1, p. 11](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf#page=11).*
 
 - La qualité, c'est l'aptitude à répondre aux besoins et à évoluer sans tout casser.
 - Un bug en production coûte **10× à 100×** plus cher qu'en conception.

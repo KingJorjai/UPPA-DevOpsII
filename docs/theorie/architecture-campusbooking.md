@@ -1,6 +1,6 @@
 # Architecture CampusBooking
 
-Source : fiche S1 « CampusBooking — Architecture et arborescence » et code du dépôt `projets/campus-booking/`.
+Source : fiche S1 « CampusBooking, Architecture et arborescence » et code du dépôt `projets/campus-booking/`.
 
 [:material-file-pdf-box: Fiche S1 originale (PDF)](../assets/pdf/fiche-s1-architecture-campusbooking.pdf){ .md-button }
 
@@ -28,7 +28,7 @@ flowchart LR
 
 ![Page 1 de la fiche S1 originale : du navigateur à SQLite, tableau des composants et création d'une réservation](../assets/img/slides/fiche-s1-architecture.png){ width=90% }
 
-*Page originale — [fiche S1, p. 1](../assets/pdf/fiche-s1-architecture-campusbooking.pdf#page=1). Cliquer pour agrandir.*
+*Page originale : [fiche S1, p. 1](../assets/pdf/fiche-s1-architecture-campusbooking.pdf#page=1). Cliquer pour agrandir.*
 
 ## Suivre une création de réservation
 
@@ -42,7 +42,7 @@ flowchart LR
 | --- | --- |
 | `GET /api/rooms` | Lire les salles et leurs capacités |
 | `GET /api/bookings?user=…` | Lire les réservations de l'identifiant fourni |
-| `POST /api/bookings` | Demander une création — 201 en cas de succès |
-| `DELETE /api/bookings/:id?user=…` | Demander une annulation — 204 ; la ligne est conservée et marquée annulée |
+| `POST /api/bookings` | Demander une création : 201 en cas de succès |
+| `DELETE /api/bookings/:id?user=…` | Demander une annulation : 204 ; la ligne est conservée et marquée annulée |
 
 Les routes et la correspondance « quel fichier ouvrir pour quel test » sont sur la [page 3 de la fiche S1](../assets/pdf/fiche-s1-architecture-campusbooking.pdf#page=3).

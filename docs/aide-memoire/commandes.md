@@ -6,7 +6,7 @@ Toutes les commandes sont à lancer depuis `projets/campus-booking/`, sauf menti
 
 ```bash
 npm ci            # installer les dépendances depuis le lockfile (Node 22.13+)
-npm start         # http://localhost:3000 — 3 salles créées automatiquement, 0 réservation
+npm start         # http://localhost:3000, 3 salles créées automatiquement, 0 réservation
 npm run reset     # effacer les réservations (arrêter le serveur au préalable)
 ```
 

@@ -1,4 +1,4 @@
-# TP1 — Exploration et 15 cas
+# TP1 : Exploration et 15 cas
 
 **Consigne 1** (`pedagogie/consignes.md`) : explorer l'application et rédiger 15 cas avec entrées, attendu, observé. Ne pas corriger avant d'avoir reproduit le défaut.
 
