@@ -7,6 +7,7 @@ on:
       - 'docs/**'
       - 'mkdocs.yml'
       - 'requirements.txt'
+      - 'scripts/**'
       - '.github/workflows/docs.yml'
       - 'theorie/**'
       - 'projets/campus-booking/pedagogie/**'
@@ -33,6 +34,10 @@ jobs:
           cache-dependency-path: requirements.txt
       - name: Instalar dependencias
         run: pip install -r requirements.txt
+      - name: Copiar PDFs y renderizar diapositivas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          bash scripts/prepare_docs_assets.sh
       - name: Construire le site
         run: mkdocs build --strict
       - uses: actions/configure-pages@v5

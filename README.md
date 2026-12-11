@@ -43,6 +43,7 @@ Documentation :
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+bash scripts/prepare_docs_assets.sh   # PDFs et diapositives rendues dans docs/assets/ (généré, ignoré par git)
 .venv/bin/mkdocs serve
 .venv/bin/mkdocs build --strict
 ```

@@ -42,7 +42,7 @@ CI raíz (orden): `npm ci → lint → test:coverage → playwright install --wi
 
 Docker/VM (en el proyecto): `cp .env.example .env` (`BIND_IP=127.0.0.1` por defecto) + `bash deploy.sh`; volumen `campus-data` persiste `/app/data/campus.sqlite`; reset = stop + `run --rm --no-deps … npm run reset` + up; `down -v` borra el volumen. Ver `DEPLOIEMENT.md`.
 
-Docs (raíz): `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/mkdocs serve` · verificación `.venv/bin/mkdocs build --strict`. Pages vía Actions (`.github/workflows/docs.yml`, source debe ser GitHub Actions).
+Docs (raíz): `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && bash scripts/prepare_docs_assets.sh && .venv/bin/mkdocs serve` · verificación `.venv/bin/mkdocs build --strict`. Nunca editar `docs/assets/` (generado e ignorado, estilo SRDSI): el script copia los PDF de `theorie/`/`pedagogie/` a `docs/assets/pdf/` y renderiza las diapositivas con `pdftoppm` a `docs/assets/img/slides/`; las páginas de teoría enlazan con `#page=N` y botones `{ .md-button }`. Pages vía Actions (`.github/workflows/docs.yml` corre el script antes de construir; source debe ser GitHub Actions).
 
 ## Convenciones
 

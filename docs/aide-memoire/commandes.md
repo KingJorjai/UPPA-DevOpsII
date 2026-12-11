@@ -49,6 +49,9 @@ Reset sous Docker : arrêter le service, `docker compose run --rm --no-deps camp
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+bash scripts/prepare_docs_assets.sh   # copies des PDFs et rendus des diapositives dans docs/assets/
 .venv/bin/mkdocs serve
 .venv/bin/mkdocs build --strict
 ```
+
+`docs/assets/` est généré et ignoré par git (comme SRDSI) : ne jamais l'éditer à la main, régénérer avec le script. Sans cette étape, les liens vers les PDFs et les images de diapositives cassent le build strict.

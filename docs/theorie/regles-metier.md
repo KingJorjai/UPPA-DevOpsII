@@ -1,6 +1,6 @@
 # Règles métier de CampusBooking
 
-Source : `projets/campus-booking/pedagogie/consignes.md` et `README.md` du projet.
+Source : [`pedagogie/consignes.md`](https://github.com/KingJorjai/UPPA-DevOpsII/blob/main/projets/campus-booking/pedagogie/consignes.md) et [`README.md`](https://github.com/KingJorjai/UPPA-DevOpsII/blob/main/projets/campus-booking/README.md) du projet.
 
 ## Les règles des consignes
 

@@ -2,9 +2,16 @@
 
 Source : chapitre 1 (pyramide de Martin Fowler) et fiche S1 de CampusBooking.
 
+[:material-file-pdf-box: Support original — chapitre 1 (PDF)](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf){ .md-button }
+[:material-file-pdf-box: Fiche S1 — architecture et périmètres (PDF)](../assets/pdf/fiche-s1-architecture-campusbooking.pdf#page=3){ .md-button }
+
 ## L'idée
 
 La pyramide de tests de Martin Fowler répartit les tests en couches : beaucoup de tests unitaires rapides en base, moins de tests d'intégration, peu de tests de bout en bout coûteux au sommet. Chaque niveau observe le système sous un angle différent — pour une même réservation, le calcul de durée, l'écriture en base, le statut HTTP et l'affichage sont quatre observations distinctes.
+
+![Diapositive originale : la pyramide des tests de Martin Fowler (Unit Tests en base, Service Tests au milieu, UI Tests au sommet)](../assets/img/slides/pyramide-de-tests.png){ width=80% }
+
+*Diapositive originale — [chapitre 1, p. 13 : « La pyramide des tests — From: Martin Fowler »](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf#page=13). Les « Service Tests » de la figure correspondent ici aux niveaux intégration et API.*
 
 ## Les quatre périmètres dans CampusBooking
 
@@ -27,3 +34,5 @@ Repère d'abord **le fichier responsable du comportement**, puis choisis le nive
 ## Ce que les TP demandent concrètement
 
 Les consignes (`projets/campus-booking/pedagogie/consignes.md`) montent la pyramide dans l'ordre : cas exploratoires, tests unitaires des bornes, service isolé en Red-Green-Refactor, tests sur base en mémoire et codes HTTP, automatisation Playwright, puis couverture et mutation temporaire. Voir [Travaux pratiques](../travaux-pratiques/index.md).
+
+Le support se termine par un exercice d'analyse de code « legacy » ([p. 14](../assets/pdf/chapitre-1-tests-et-qualite-logicielle.pdf#page=14)) : identifier les 5 obstacles qui empêchent de tester une fonction en isolation — exactement le réflexe « quel fichier, quel périmètre » de la fiche S1 ([p. 3](../assets/pdf/fiche-s1-architecture-campusbooking.pdf#page=3)).
