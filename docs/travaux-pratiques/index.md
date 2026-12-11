@@ -8,7 +8,7 @@ Pas de réservation passée ; durée 30 à 180 minutes incluses ; pas de chevauc
 
 ## Les TP
 
-1. Explorer l'application et rédiger 15 cas (entrées, attendu, observé) — **ne pas corriger avant d'avoir reproduit le défaut**.
+1. Explorer l'application et rédiger 15 cas (entrées, attendu, observé) — **ne pas corriger avant d'avoir reproduit le défaut**. → [TP1 — Exploration](tp1-exploration.md)
 2. Compléter les tests unitaires (bornes, valeurs invalides, créneaux adjacents) et corriger les défauts révélés.
 3. Tester le service isolé (repository simulé, horloge fixe) et démontrer le cycle Red-Green-Refactor sur la limite de trois réservations, en retirant temporairement la règle dans une copie.
 4. Tester sur base en mémoire (persistance, conflit) et les codes HTTP 201/400/404/409/204.

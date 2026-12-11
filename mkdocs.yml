@@ -94,6 +94,7 @@ nav:
       - Règles métier: theorie/regles-metier.md
   - Travaux pratiques:
       - travaux-pratiques/index.md
+      - TP1 — Exploration (15 cas): travaux-pratiques/tp1-exploration.md
   - Aide-mémoire:
       - aide-memoire/commandes.md
       - aide-memoire/avant-evaluation.md
