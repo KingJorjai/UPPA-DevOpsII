@@ -55,3 +55,13 @@ bash scripts/prepare_docs_assets.sh   # copies des PDFs et rendus des diapositiv
 ```
 
 `docs/assets/` est généré et ignoré par git (comme SRDSI) : ne jamais l'éditer à la main, régénérer avec le script. Sans cette étape, les liens vers les PDFs et les images de diapositives cassent le build strict.
+
+## Rapports LaTeX (pandoc + pdflatex requis)
+
+```bash
+cd latex/exemples/rapport-campusbooking
+make informe        # informe.md → informe.pdf (classe artuppa, dossier latex/ central)
+make clean          # auxiliaires LaTeX (jamais commités)
+```
+
+Chaque rapport est un dossier `informe.md` + `img/` + `Makefile`, comme en SRDSI. Voir [Modèle de rapport](../guide/modele-rapport.md).

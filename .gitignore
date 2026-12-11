@@ -15,6 +15,15 @@ docs/assets/
 .cache/
 __pycache__/
 
+# LaTeX (les informe.pdf générés sont, eux, versionnés comme livrables)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
 # Divers
 .DS_Store
 *.zip

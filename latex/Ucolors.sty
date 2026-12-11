@@ -1,0 +1,121 @@
+%% beamer theme UPPA2014
+%% Copyright 2014 by Germain Vallverdu
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   http://www.latex-project.org/lppl.txt
+% and version 1.3 or later is part of all distributions of LaTeX
+% version 2005/12/01 or later.
+%
+% Couleurs de la charte graphique UPPA 2014
+%
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{Ucolors}[10/07/2014, couleurs UPPA 2014]
+
+\RequirePackage{xcolor}
+
+% % main colors
+% \definecolor{Uviolet}{RGB}{146, 96, 160}
+% \definecolor{Ubleu}{RGB}{103, 176, 226}
+% \definecolor{Uvert}{RGB}{181, 190, 0}
+%
+% % secondary colors
+% \definecolor{Uvioline}{RGB}{230, 0, 126}
+% \definecolor{Uvioline0}{RGB}{242, 159, 197}
+% \definecolor{Uvioline1}{RGB}{177, 0, 97}
+%
+% \definecolor{Uorange}{RGB}{229, 170, 35}
+% \definecolor{Uorange0}{RGB}{253, 213, 155}
+% \definecolor{Uorange1}{RGB}{221, 117, 0}
+%
+% \definecolor{Uviolet0}{RGB}{200, 176, 213}
+% \definecolor{Uviolet1}{RGB}{120, 73, 126}
+%
+% \definecolor{Ubleu0}{RGB}{188, 216, 242}
+% \definecolor{Ubleu1}{RGB}{103, 176, 226}
+%
+% \definecolor{Uvert0}{RGB}{217, 221, 152}
+% \definecolor{Uvert1}{RGB}{138, 149, 14}
+%
+% % gray scale
+% \definecolor{Ugris}{RGB}{124, 124, 123}
+% \definecolor{Ugrisclair}{RGB}{198, 199, 200}
+
+
+% main colors
+\definecolor{Uviolet}{HTML}{995ca2}
+% Adaptation DevOps II : bleu principal aligné sur la charte graphique UPPA
+% 2021 (#2698D0, au lieu du #67B0E2 de 2014). Ubleu1 reste la nuance foncée.
+\definecolor{Ubleu}{HTML}{2698D0}
+\definecolor{Uvert}{HTML}{B5BD00}
+
+% secondary colors
+\definecolor{Uvioline}{HTML}{E6007E}
+\definecolor{Uvioline0}{HTML}{F29FC5}
+\definecolor{Uvioline1}{HTML}{B10061}
+
+\definecolor{Uorange}{HTML}{EFAA23}
+\definecolor{Uorange0}{HTML}{FDD59B}
+\definecolor{Uorange1}{HTML}{DD7500}
+
+\definecolor{Uviolet0}{HTML}{C7B0D5}
+\definecolor{Uviolet1}{HTML}{78497E}
+
+\definecolor{Ubleu0}{HTML}{BCD8F2}
+\definecolor{Ubleu1}{HTML}{528AAF}
+
+\definecolor{Uvert0}{HTML}{D9DD98}
+\definecolor{Uvert1}{HTML}{8A950E}
+
+% gray scale
+\definecolor{Ugris}{HTML}{7C7C7B}
+
+\definecolor{Ugrisclair}{HTML}{B2B2B2}
+
+% old colors
+\definecolor{Ubleuclair}{RGB}{152, 190, 217}
+\definecolor{Ugrisfonce}{RGB}{156, 158, 159}
+
+
+% Command to print colors
+\newcommand{\showUPPAColors}{%
+    \textbf{main colors}\par%
+    \parbox{12mm}{\centering Uvert}\parbox{12mm}{\centering Uvert0}\parbox{12mm}{\centering Uvert1}%
+	\hspace{5mm}%
+	\parbox{12mm}{\centering Ubleu}\parbox{12mm}{\centering Ubleu0}\parbox{12mm}{\centering Ubleu1}%
+	\hspace{5mm}%
+	\parbox{12mm}{\centering Uviolet}\parbox{13mm}{\centering Uviolet0}\parbox{12mm}{\centering Uviolet1}\par
+		
+	\colorbox{Uvert}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\colorbox{Uvert0}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\colorbox{Uvert1}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+    \hspace{5mm}%	
+	\colorbox{Ubleu}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\colorbox{Ubleu0}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\colorbox{Ubleu1}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\hspace{5mm}%
+	\colorbox{Uviolet}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\colorbox{Uviolet0}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\colorbox{Uviolet1}{\rule{0pt}{1cm}\rule{1cm}{0pt}}\par
+
+    \textbf{Couleurs secondaires}\par%
+    \parbox{11mm}{\centering Uvioline}\parbox{13mm}{\centering Uvioline0}\parbox{14mm}{\centering Uvioline1}%
+	\hspace{4mm}%
+	\parbox{12mm}{\centering Uorange}\parbox{14mm}{\centering Uorange0}\parbox{14mm}{\centering Uorange1}\par
+
+	\colorbox{Uvioline}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\colorbox{Uvioline0}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\colorbox{Uvioline1}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\hspace{5mm}%
+	\colorbox{Uorange}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\colorbox{Uorange0}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+	\colorbox{Uorange1}{\rule{0pt}{1cm}\rule{1cm}{0pt}}\par
+	
+    \textbf{Nuances de gris}\par%
+    \parbox{9ex}{Ugris} \colorbox{Ugris}{\rule{0pt}{1cm}\rule{1cm}{0pt}}%
+    \hspace{5mm}%
+    \parbox{9ex}{Ugrisclair} \colorbox{Ugrisclair}{\rule{0pt}{1cm}\rule{1cm}{0pt}}\par%
+}

@@ -10,6 +10,7 @@ on:
       - 'scripts/**'
       - '.github/workflows/docs.yml'
       - 'theorie/**'
+      - 'latex/**'
       - 'projets/campus-booking/pedagogie/**'
   workflow_dispatch:
 

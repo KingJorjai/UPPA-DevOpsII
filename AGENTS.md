@@ -44,6 +44,8 @@ Docker/VM (en el proyecto): `cp .env.example .env` (`BIND_IP=127.0.0.1` por defe
 
 Docs (raíz): `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && bash scripts/prepare_docs_assets.sh && .venv/bin/mkdocs serve` · verificación `.venv/bin/mkdocs build --strict`. Nunca editar `docs/assets/` (generado e ignorado, estilo SRDSI): el script copia los PDF de `theorie/`/`pedagogie/` a `docs/assets/pdf/` y renderiza las diapositivas con `pdftoppm` a `docs/assets/img/slides/`; las páginas de teoría enlazan con `#page=N` y botones `{ .md-button }`. Pages vía Actions (`.github/workflows/docs.yml` corre el script antes de construir; source debe ser GitHub Actions).
 
+Informes LaTeX: plantilla vendorizada en `latex/` (texUPPA adaptada a pandoc: `artuppa.cls`+`UPPAheader`/`UPPAstyle`/`Ucolors`, logo couleur; ver `latex/README.md` — `thesuppa` descartada por incompatible con TeX Live 2026). Cada informe = carpeta con `informe.md` (YAML title/subtitle/author/date/lang, títulos numerados a mano como en SRDSI) + `img/` + `Makefile` (`TEXINPUTS` absoluto entrecomillado → `pandoc --pdf-engine=pdflatex -V documentclass=artuppa --toc`, sin `--number-sections`); se commitea el `informe.pdf`, nunca los auxiliares ni el `.tex` intermedio. Ejemplo compilado: `latex/exemples/rapport-campusbooking/`.
+
 ## Convenciones
 
 Código, mensajes, tests y docs del curso en **francés**; mantenerlo. No commitear `.env`, `node_modules/`, `data/`, `coverage/`, `playwright-report/`, `.venv/`, `site/`. Orden de lectura: `projets/campus-booking/README.md` → `pedagogie/consignes.md` → `package.json` → el `src/*` responsable (ficha S1: qué capa testear). GitHub: repo público `KingJorjai/UPPA-DevOpsII`, rama `main`.

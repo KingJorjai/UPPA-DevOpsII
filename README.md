@@ -25,6 +25,7 @@
 - `theorie/` — supports originaux de l'UPPA (source de vérité).
 - `projets/campus-booking/` — le projet des TP : code, tests, consignes, comptes rendus (`rendus/`), déploiement VM.
 - `docs/` — source du site MkDocs publié (documentation dérivée).
+- `latex/` — modèle de rapport LaTeX UPPA (classe `artuppa` vendorizada de texUPPA, adaptée à pandoc) et exemple compilé ; chaîne `informe.md → informe.pdf` comme en SRDSI.
 - `mkdocs.yml`, `requirements.txt` — construction du site ; `.github/workflows/` — CI qualité et publication GitHub Pages.
 
 ## Développement local

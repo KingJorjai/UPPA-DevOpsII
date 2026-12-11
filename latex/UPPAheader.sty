@@ -1,0 +1,229 @@
+%% UPPAheader.sty
+%% Copyright 2014 by Germain Vallverdu
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   http://www.latex-project.org/lppl.txt
+% and version 1.3 or later is part of all distributions of LaTeX
+% version 2005/12/01 or later.
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{UPPAheader}[2014/09/01 package for UPPA style header]
+
+% -----------------------------------------------------------------------------
+% Packages
+% -----------------------------------------------------------------------------
+\RequirePackage{Ucolors}
+\RequirePackage{graphicx}
+\RequirePackage{setspace}
+
+% -----------------------------------------------------------------------------
+% format page
+% -----------------------------------------------------------------------------
+%\PassOptionsToPackage{showframe}{geometry}
+\RequirePackage{geometry}
+
+% -----------------------------------------------------------------------------
+% header/footer contains
+% -----------------------------------------------------------------------------
+\newcommand{\entete}[1]{\def\@entete{\MakeUppercase{#1}}}
+\newcommand{\subentete}[1]{\def\@subentete{#1}}
+\newcommand{\uppalogo}[1]{\def\@uppalogo{#1}}
+\newcommand{\logoentete}[1]{\def\@logoentete{#1}}
+
+\entete{\@title}
+\subentete{\@author}
+% Adaptation DevOps II : logo couleur par défaut (charte UPPA : la couleur
+% est à privilégier quand c'est possible), au lieu du monochrome.
+\logoentete{LogoUPPAcouleurRVB}
+\uppalogo{LogoUPPAcouleurRVB}
+
+\newcommand{\@footColor}{black}
+\newcommand{\@headSubtitleColor}{Ugris}
+\newcommand{\@univ}{UNIVERSIT\'E DE PAU ET DES PAYS DE L'ADOUR}
+
+\RequirePackage{fancyhdr}
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}%
+\renewcommand{\footrulewidth}{0pt}%
+\fancypagestyle{headerUPPA}{%
+    \fancyheadoffset[L]{1.2cm}%
+    \fancyhead[L]{%
+        \parbox{3cm}{%
+            \includegraphics[height=2cm, trim=0 0 95 0, clip]{\@logoentete}%
+        }%
+        \quad
+        \parbox{14.5cm}{%
+            \sffamily\@entete\\
+            {\small\color{\@headSubtitleColor}\@subentete}%
+        }%
+        \begin{tikzpicture}[overlay, remember picture]
+            \draw[thick, black, fill=Ubleu] ($(current page.north west) - (0,3.5cm)$) --
+                ($(current page.north east) - (0,2.5cm)$);
+        \end{tikzpicture}%
+    }
+    \fancyfoot[R]{{\sffamily\color{\@footColor}\thepage}}%
+    \fancyfoot[L]{}%
+    \fancyfoot[C]{%
+        {\sffamily\color{\@footColor}\@univ}%
+        \begin{tikzpicture}[overlay, remember picture]
+            \draw[thick, \@footColor] ($(current page.south west) + (0,1cm)$) --
+                ($(current page.south east) + (0,2cm)$);
+        \end{tikzpicture}%
+    }%
+}
+
+\fancypagestyle{headerUPPAdroit}{
+    \fancyheadoffset[L]{1.2cm}%
+    \fancyhead[L]{%
+        \parbox{3cm}{%
+            \includegraphics[height=2cm, trim=0 0 95 0, clip]{\@logoentete}%
+        }%
+        \quad
+        \parbox{14.5cm}{%
+            \sffamily\@entete\\
+            {\small\color{\@headSubtitleColor}\@subentete}%
+        }%
+    }
+    \fancyfoot[R]{{\sffamily\color{\@footColor}\thepage}}%
+    \fancyfoot[C]{}%
+    \fancyfoot[L]{%
+        {\sffamily\color{\@footColor}\@univ}%
+    }%
+}
+
+\fancypagestyle{headerSimple}{
+    \fancyhfoffset{0pt}%
+    \fancyhead[L]{\sffamily\@entete}%
+    \fancyfoot[R]{{\sffamily\color{\@footColor}\thepage}}%
+    \fancyfoot[L]{%
+        {\sffamily\color{\@footColor}\@univ}%
+    }%
+}
+
+% -----------------------------------------------------------------------------
+% Commands in order to set up header/footer
+% -----------------------------------------------------------------------------
+\newcommand{\titleinfo}{
+    \thispagestyle{titlepage}
+    \singlespacing
+    \begin{center}
+        \sffamily
+        %\vspace*{5mm}        
+        {\LARGE\bfseries\setlength{\baselineskip}{1.2\baselineskip} \@title\par}
+ 
+        \vspace{4ex}        
+         
+        {\large\@author}
+            
+        \vspace{2ex}
+        
+        \@date
+    \end{center}
+}
+
+\newcommand{\HeaderUPPA}{
+    \fancyhf{}
+    \pagestyle{headerUPPA}%
+    \fancypagestyle{titlepage}{%
+        \fancyhead{}%
+        \fancyhead[L]{\includegraphics[height=2.5cm]{\@uppalogo}}
+        \fancyfoot[R]{{\sffamily\color{\@footColor}\thepage}}%
+        \fancyfoot[L]{}%
+        \fancyfoot[C]{%
+            {\sffamily\color{\@footColor}\@univ}%
+            \begin{tikzpicture}[overlay, remember picture]
+                \draw[thick, \@footColor] ($(current page.south west) + (0,1cm)$) --
+                    ($(current page.south east) + (0,2cm)$);
+            \end{tikzpicture}%
+        }
+    }
+    \geometry{%
+        a4paper,
+        left=2cm,%
+        right=2cm,%
+        bottom=2.5cm,%
+        footskip=1.5cm,%
+        headheight=2.2cm,%
+        headsep=1.05cm,%
+        top=4cm,%
+    }%
+    \renewcommand{\maketitle}{%
+        \titleinfo%
+        \vspace*{-1cm}
+        \tikz[remember picture]{\node (titreici) {};}
+        \begin{tikzpicture}[remember picture, overlay]
+            \draw[thick] (titreici.south -| current page.north east) --
+                  ($(titreici.south west -| current page.north west) - (0,1cm)$);
+        \end{tikzpicture}
+        \onehalfspacing%
+        \vspace{1cm}
+    }
+}
+
+\newcommand{\HeaderUPPAdroit}{
+    \fancyhf{}
+    \pagestyle{headerUPPAdroit}%
+    \fancypagestyle{titlepage}{%
+        \fancyhead{}%
+        \fancyhead[L]{\includegraphics[height=2.5cm]{\@uppalogo}}
+        \fancyfoot[R]{{\sffamily\color{\@footColor}\thepage}}%
+        \fancyfoot[C]{}%
+        \fancyfoot[L]{%
+            {\sffamily\color{\@footColor}\@univ}%
+        }%
+    }
+    \geometry{%
+        a4paper,
+        left=2cm,%
+        right=2cm,%
+        bottom=2.5cm,%
+        footskip=1cm,%
+        headheight=2.2cm,%
+        headsep=0.5cm,%
+        top=3.5cm,%
+    }%
+    \renewcommand{\maketitle}{%
+        \titleinfo%
+        \onehalfspacing%
+        \vspace{2mm}
+    }
+}
+
+\newcommand{\HeaderSimple}{
+    \fancyhf{}
+    \pagestyle{headerSimple}%
+    \fancypagestyle{titlepage}{%
+        % Adaptation DevOps II : logo couleur sur la page de titre (1 cm de
+        % haut, compatible avec headheight=1cm ci-dessous ; l'original
+        % n'affichait aucun logo dans ce style).
+        \fancyhead[L]{\includegraphics[height=1cm]{\@uppalogo}}%
+        \fancyfoot[R]{{\sffamily\color{\@footColor}\thepage}}%
+        \fancyfoot[C]{}%
+        \fancyfoot[L]{%
+            {\sffamily\color{\@footColor}\@univ}%
+        }%
+    }
+    \geometry{%
+        a4paper,
+        left=2cm,%
+        right=2cm,%
+        bottom=2.5cm,%
+        footskip=1cm,%
+        headheight=1cm,%
+        headsep=0.5cm,%
+        top=2.5cm,%
+    }%
+    \renewcommand{\maketitle}{%
+        \titleinfo%
+        \onehalfspacing%
+        \vspace{2mm}
+    }
+}
+
+\endinput

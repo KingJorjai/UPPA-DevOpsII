@@ -86,6 +86,7 @@ nav:
       - Évaluation: guide/evaluation.md
       - Environnement: guide/environnement.md
       - Bibliographie: guide/bibliographie.md
+      - Modèle de rapport LaTeX: guide/modele-rapport.md
   - Théorie:
       - theorie/index.md
       - Qualité logicielle: theorie/qualite-logicielle.md

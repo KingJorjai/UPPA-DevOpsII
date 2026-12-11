@@ -19,6 +19,7 @@ mkdir -p "$DEST/pdf" "$DEST/img/slides"
 
 cp -a "$CHAP" "$DEST/pdf/chapitre-1-tests-et-qualite-logicielle.pdf"
 cp -a "$FICHA" "$DEST/pdf/fiche-s1-architecture-campusbooking.pdf"
+cp -a "$ROOT/latex/exemples/rapport-campusbooking/informe.pdf" "$DEST/pdf/rapport-exemple-campusbooking.pdf"
 
 render() {
     # render <pdf-origen> <pagina> <nombre-salida>

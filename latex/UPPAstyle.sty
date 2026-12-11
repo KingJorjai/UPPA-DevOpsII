@@ -1,0 +1,67 @@
+%% UPPAstyle.sty
+%% Copyright 2014 by Germain Vallverdu
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   http://www.latex-project.org/lppl.txt
+% and version 1.3 or later is part of all distributions of LaTeX
+% version 2005/12/01 or later.
+%
+% This package set up format of font and paragraph
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{UPPAstyle}[2014/09/01 package for UPPA style]
+
+% -----------------------------------------------------------------------------
+% police et paragraphe
+% -----------------------------------------------------------------------------
+\RequirePackage{helvet}
+%\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage{titlesec}
+\titleformat*{\section}{\sffamily\Large\bfseries}
+\titleformat*{\subsection}{\sffamily\large\bfseries}
+\titleformat*{\subsubsection}{\sffamily\bfseries}
+
+\setlength{\parskip}{1.75ex plus 0.5ex minus 0.5ex}
+\setlength{\parindent}{0pt}
+
+\pagenumbering{arabic}
+
+\PassOptionsToPackage{utf8}{inputenc}
+\RequirePackage{inputenc}
+
+\PassOptionsToPackage{T1}{fontenc}
+\RequirePackage{fontenc}
+
+\RequirePackage{setspace}
+\AtBeginDocument{\onehalfspacing}
+
+% -----------------------------------------------------------------------------
+% listes
+% -----------------------------------------------------------------------------
+\AtBeginDocument{%
+    \renewcommand\labelitemi{$\bullet$}%
+    \renewcommand\labelitemii{$\circ$}%
+}
+\renewcommand{\labelenumi}{\arabic{enumi})}
+
+% -----------------------------------------------------------------------------
+% float names
+% -----------------------------------------------------------------------------
+\renewcommand{\fnum@figure}{{\sffamily\bfseries\figurename\nobreakspace\thefigure}}
+\renewcommand{\fnum@table}{{\sffamily\bfseries\tablename\nobreakspace\thetable}}
+
+% -----------------------------------------------------------------------------
+% footnote
+% -----------------------------------------------------------------------------
+% Adaptation DevOps II : numérotation arabe par défaut (les notes
+% alphabétiques remises à zéro par page de l'original gênaient la relecture).
+\renewcommand{\footnoterule}{%
+  \kern -3pt
+  \hrule width .5\textwidth height .5pt
+  \kern 2pt
+}
+
+\endinput
