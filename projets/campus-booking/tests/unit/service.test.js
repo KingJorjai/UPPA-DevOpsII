@@ -75,6 +75,15 @@ it('annulation : horloge fixe, trop tardive refusée puis acceptée à exactemen
   expect(repo.get(b.id).cancelled).toBe(1);
 });
 
+it('entrée non objet ou salle non entière : refus explicites', () => {
+  expect(() => service.book(null)).toThrowError(expect.objectContaining({ status: 400, message: 'Données invalides' }));
+  expect(() => service.book('x')).toThrowError(expect.objectContaining({ status: 400, message: 'Données invalides' }));
+  expect(() => service.book(resa({ roomId: '1' })))
+    .toThrowError(expect.objectContaining({ status: 404, message: 'Salle introuvable' }));
+  expect(() => service.book(resa({ participants: 99 })))
+    .toThrowError(expect.objectContaining({ status: 400, message: 'Capacité invalide' }));
+});
+
 it('annulation par un autre utilisateur : 404, comme une réservation absente', () => {
   const b = service.book(resa());
   expect(() => service.cancel(b.id, 'bob'))

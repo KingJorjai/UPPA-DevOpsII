@@ -54,3 +54,29 @@ it('tester conflit et suppression', async () => {
   expect(liste.body).toHaveLength(1);
   expect(liste.body[0].cancelled).toBe(1);
 });
+
+it('erreurs de transport : JSON invalide (400) et corps trop volumineux (413)', async () => {
+  const jsonInvalide = await request(app).post('/api/bookings')
+    .set('Content-Type', 'application/json').send('{');
+  expect(jsonInvalide.status).toBe(400);
+  expect(jsonInvalide.body.error).toBe('JSON invalide');
+
+  const tropGros = await request(app).post('/api/bookings')
+    .send(payload({ user: 'a'.repeat(20000) }));
+  expect(tropGros.status).toBe(413);
+});
+
+it('GET bookings avec identifiant invalide : 400', async () => {
+  const res = await request(app).get('/api/bookings?user=a%20b');
+  expect(res.status).toBe(400);
+});
+
+it('erreur interne (500) quand le service lève une erreur non métier', async () => {
+  const boom = createApp({
+    rooms() { throw new Error('boom simulé'); },
+    list() {}, book() {}, cancel() {},
+  });
+  const res = await request(boom).get('/api/rooms');
+  expect(res.status).toBe(500);
+  expect(res.body).toEqual({ error: 'Erreur interne' });
+});

@@ -50,3 +50,11 @@ it('tester conflit et annulation', () => {
   expect(repo.activeForUser('bob', CLOCK())).toHaveLength(0);
   expect(repo.activeForRoom(1)).toHaveLength(1);
 });
+
+it('reset efface les réservations et conserve les salles', () => {
+  const service = createService(repo, CLOCK);
+  service.book(resa());
+  repo.reset();
+  expect(repo.rooms()).toHaveLength(3);
+  expect(service.list('alice')).toHaveLength(0);
+});
