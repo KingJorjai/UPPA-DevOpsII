@@ -1,0 +1,11 @@
+import {beforeEach,afterEach,it,expect} from 'vitest';
+import request from 'supertest';
+import {createRepository} from '../../src/repository.js';
+import {createService} from '../../src/service.js';
+import {createApp} from '../../src/app.js';
+let repo,app;
+beforeEach(()=>{repo=createRepository();app=createApp(createService(repo,()=>Date.parse('2030-01-01T00:00Z')));});
+afterEach(()=>repo.close());
+it('GET salles',async()=>expect((await request(app).get('/api/rooms')).status).toBe(200));
+it.todo('tester POST nominal et invalide');
+it.todo('tester conflit et suppression');

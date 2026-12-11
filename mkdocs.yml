@@ -1,0 +1,102 @@
+site_name: UPPA DevOps II — Documentation
+site_description: Documentation du cours DevOps II (Tests et qualité logicielle), Master 1 SIGLIS, UPPA
+site_url: https://kingjorjai.github.io/UPPA-DevOpsII/
+repo_url: https://github.com/KingJorjai/UPPA-DevOpsII
+repo_name: KingJorjai/UPPA-DevOpsII
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Passer en mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Passer en mode clair
+  font:
+    text: Roboto
+    code: Roboto Mono
+
+plugins:
+  - search:
+      lang: fr
+  - glightbox
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  generator: false
+
+copyright: Documentation DevOps II · Master 1 SIGLIS · UPPA — voir NOTICE pour les licences
+
+nav:
+  - Accueil: index.md
+  - Guide:
+      - guide/index.md
+      - Programme: guide/programme.md
+      - Évaluation: guide/evaluation.md
+      - Environnement: guide/environnement.md
+      - Bibliographie: guide/bibliographie.md
+  - Théorie:
+      - theorie/index.md
+      - Qualité logicielle: theorie/qualite-logicielle.md
+      - Pyramide de tests: theorie/pyramide-de-tests.md
+      - Architecture CampusBooking: theorie/architecture-campusbooking.md
+      - Règles métier: theorie/regles-metier.md
+  - Travaux pratiques:
+      - travaux-pratiques/index.md
+  - Aide-mémoire:
+      - aide-memoire/commandes.md
+      - aide-memoire/avant-evaluation.md
+  - Ressources:
+      - ressources/pdfs.md
+      - ressources/code.md

@@ -1,0 +1,20 @@
+# Node / CampusBooking
+node_modules/
+data/
+coverage/
+playwright-report/
+test-results/
+.env
+*.sqlite
+
+# Python / MkDocs
+.venv/
+site/
+site-offline/
+docs/assets/
+.cache/
+__pycache__/
+
+# Divers
+.DS_Store
+*.zip

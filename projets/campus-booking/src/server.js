@@ -1,0 +1,10 @@
+import {mkdirSync} from 'node:fs';
+import {dirname} from 'node:path';
+import {createRepository} from './repository.js';
+import {createService} from './service.js';
+import {createApp} from './app.js';
+const path=process.env.DB_PATH || 'data/campus.sqlite';
+if(path!==':memory:') mkdirSync(dirname(path),{recursive:true});
+const repo=createRepository(path);
+const server=createApp(createService(repo)).listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('CampusBooking prêt'));
+process.on('SIGTERM',()=>server.close(()=>repo.close()));

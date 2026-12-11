@@ -1,0 +1,30 @@
+UPPA-DevOpsII — avis de licence et d'attribution
+===============================================
+
+Contenu propre à ce dépôt
+-------------------------
+La documentation publiée dans `docs/`, les comptes rendus du dossier
+`projets/campus-booking/rendus/`, ainsi que les tests et corrections ajoutés
+dans le cadre des travaux pratiques, sont l'œuvre de Jorge Arévalo Fernández
+et sont distribués sous licence Creative Commons Attribution - Pas
+d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0
+International (CC BY-NC-SA 4.0), voir le fichier `LICENSE`.
+
+Materiales tiers, exclus de la licence ci-dessus
+------------------------------------------------
+- `projets/campus-booking/` : application pédagogique CampusBooking fournie
+  dans le cadre du cours. Dépôt d'origine :
+  `git.univ-pau.fr:clouber1/campus-booking.git`, commit de départ
+  `dd67f900f0a22adfbcf515392aa01c370a3221f2` (« initial commit »).
+  Intégrée ici dans le cadre de l'unité d'enseignement DevOps II du Master 1
+  SIGLIS de l'Université de Pau et des Pays de l'Adour (UPPA). Les
+  modifications apportées pendant les TP sont signalées dans l'historique Git.
+- `theorie/chapitre-1-tests-et-qualite-logicielle/` et
+  `projets/campus-booking/pedagogie/S1_Fiche_Architecture_CampusBooking.pdf` :
+  supports de cours et fiches de travaux pratiques de l'UPPA, reproduits à
+  titre d'archive pédagogique sans monopole. Ils restent la propriété de
+  leurs auteurs et ne sont pas couverts par la CC BY-NC-SA 4.0. Consultez
+  toujours le document officiel de l'unité d'enseignement.
+
+Aucune donnée personnelle n'est conservée dans ce dépôt : CampusBooking
+fonctionne avec des identifiants fictifs et n'a aucune authentification réelle.

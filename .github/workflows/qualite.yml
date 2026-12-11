@@ -1,0 +1,33 @@
+name: Qualité CampusBooking
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projets/campus-booking/**'
+      - '.github/workflows/qualite.yml'
+  pull_request:
+    paths:
+      - 'projets/campus-booking/**'
+      - '.github/workflows/qualite.yml'
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: projets/campus-booking
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projets/campus-booking/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:coverage
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

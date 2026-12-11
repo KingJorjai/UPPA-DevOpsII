@@ -1,0 +1,19 @@
+# Travaux pratiques
+
+Les sept travaux pratiques des consignes (`projets/campus-booking/pedagogie/consignes.md`), résolus dans l'ordre sur CampusBooking. Chaque page indique la consigne, la procédure suivie et le **résultat réellement observé** ; les comptes rendus écrits sont aussi archivés dans `projets/campus-booking/rendus/`.
+
+## Règles rappelées par les consignes
+
+Pas de réservation passée ; durée 30 à 180 minutes incluses ; pas de chevauchement (créneaux adjacents autorisés) ; participants entiers positifs au plus égaux à la capacité ; horaires 08:00–20:00 UTC dans la même journée ; annulation au moins une heure avant ; trois réservations actives maximum par utilisateur.
+
+## Les TP
+
+1. Explorer l'application et rédiger 15 cas (entrées, attendu, observé) — **ne pas corriger avant d'avoir reproduit le défaut**.
+2. Compléter les tests unitaires (bornes, valeurs invalides, créneaux adjacents) et corriger les défauts révélés.
+3. Tester le service isolé (repository simulé, horloge fixe) et démontrer le cycle Red-Green-Refactor sur la limite de trois réservations, en retirant temporairement la règle dans une copie.
+4. Tester sur base en mémoire (persistance, conflit) et les codes HTTP 201/400/404/409/204.
+5. Automatiser les scénarios de réservation, de conflit et d'annulation en Playwright (sélecteurs accessibles, pas d'attentes fixes).
+6. Générer la couverture, repérer les branches non couvertes, ajouter des tests et introduire une mutation temporaire pour vérifier leur efficacité.
+7. Revue en binôme, amélioration préservant le comportement, ESLint et pipeline.
+
+Les pages détaillées de chaque TP sont ajoutées à cette section au fur et à mesure de leur réalisation.
