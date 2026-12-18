@@ -1,60 +1,92 @@
-import { it, expect } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { isValidDuration, canBook, overlaps, withinHours, canCancel, parseSlot, durationMinutes } from '../../src/validators.js';
 
-it('accepte 60 minutes', () => expect(isValidDuration(60)).toBe(true));
+const h = 3600000;
+const t = (s) => Date.parse(s + 'Z');
 
-it('durée : bornes 30 et 180 incluses (consignes)', () => {
-  expect(isValidDuration(29)).toBe(false);
-  expect(isValidDuration(30)).toBe(true);
-  expect(isValidDuration(180)).toBe(true);
-  expect(isValidDuration(181)).toBe(false);
+describe('isValidDuration', () => {
+  it('accepte 60 minutes', () => expect(isValidDuration(60)).toBe(true));
+
+  it.each([
+    [29, false],
+    [30, true],
+    [180, true],
+    [181, false],
+  ])('pour %i minutes, renvoie %s (bornes 30 et 180 incluses)', (minutes, attendu) => {
+    expect(isValidDuration(minutes)).toBe(attendu);
+  });
 });
 
-it('capacité : participants entiers positifs au plus égaux à la capacité', () => {
-  expect(canBook(1, 8)).toBe(true);
-  expect(canBook(8, 8)).toBe(true);
-  expect(canBook(9, 8)).toBe(false);
-  expect(canBook(0, 8)).toBe(false);
-  expect(canBook(-1, 8)).toBe(false);
-  expect(canBook(1.5, 8)).toBe(false);
-  expect(canBook('2', 8)).toBe(false);
+describe('canBook', () => {
+  it.each([
+    [1, 8, true],
+    [8, 8, true],
+    [9, 8, false],
+    [0, 8, false],
+    [-1, 8, false],
+    [1.5, 8, false],
+    ['2', 8, false],
+  ])('participants %j pour une capacité de %i : %s', (participants, capacite, attendu) => {
+    expect(canBook(participants, capacite)).toBe(attendu);
+  });
 });
 
-it('chevauchement : créneaux adjacents autorisés (intervalles semi-ouverts)', () => {
-  const h = 3600000;
-  expect(overlaps(0, h, 2 * h, 3 * h)).toBe(false);
-  expect(overlaps(2 * h, 3 * h, 0, h)).toBe(false);
-  expect(overlaps(0, h, h, 2 * h)).toBe(false);
-  expect(overlaps(h, 2 * h, 0, h)).toBe(false);
-  expect(overlaps(0, 2 * h, h, 3 * h)).toBe(true);
-  expect(overlaps(0, 3 * h, h, 2 * h)).toBe(true);
-  expect(overlaps(0, h, 0, h)).toBe(true);
+describe('overlaps (intervalles semi-ouverts, adjacents autorisés)', () => {
+  it.each([
+    { cas: 'entièrement avant', a: [0, h], b: [2 * h, 3 * h], attendu: false },
+    { cas: 'entièrement après', a: [2 * h, 3 * h], b: [0, h], attendu: false },
+    { cas: 'adjacent, a finit quand b commence', a: [0, h], b: [h, 2 * h], attendu: false },
+    { cas: 'adjacent, b finit quand a commence', a: [h, 2 * h], b: [0, h], attendu: false },
+    { cas: 'décalé', a: [0, 2 * h], b: [h, 3 * h], attendu: true },
+    { cas: 'englobé', a: [0, 3 * h], b: [h, 2 * h], attendu: true },
+    { cas: 'identique', a: [0, h], b: [0, h], attendu: true },
+  ])('$cas : $a contre $b donne $attendu', ({ a, b, attendu }) => {
+    expect(overlaps(...a, ...b)).toBe(attendu);
+  });
 });
 
-it('horaires : 08:00–20:00 UTC le même jour uniquement', () => {
-  const t = (s) => Date.parse(s + 'Z');
-  expect(withinHours(t('2030-01-02T08:00'), t('2030-01-02T20:00'))).toBe(true);
-  expect(withinHours(t('2030-01-02T07:59'), t('2030-01-02T09:00'))).toBe(false);
-  expect(withinHours(t('2030-01-02T19:00'), t('2030-01-02T20:01'))).toBe(false);
-  expect(withinHours(t('2030-01-02T19:00'), t('2030-01-03T09:00'))).toBe(false);
+describe('withinHours (08:00–20:00 UTC, même jour)', () => {
+  it.each([
+    ['créneau complet 08:00–20:00', '2030-01-02T08:00', '2030-01-02T20:00', true],
+    ['début avant 08:00', '2030-01-02T07:59', '2030-01-02T09:00', false],
+    ['fin après 20:00', '2030-01-02T19:00', '2030-01-02T20:01', false],
+    ['jours différents', '2030-01-02T19:00', '2030-01-03T09:00', false],
+  ])('%s : %s → %s attendu %s', (_cas, debut, fin, attendu) => {
+    expect(withinHours(t(debut), t(fin))).toBe(attendu);
+  });
 });
 
-it('annulation : au moins une heure avant, exactement 1 h comprise', () => {
-  expect(canCancel(3600000, 0)).toBe(true);
-  expect(canCancel(3600001, 0)).toBe(true);
-  expect(canCancel(3599999, 0)).toBe(false);
+describe('canCancel (au moins une heure avant)', () => {
+  it.each([
+    [3599999, false],
+    [3600000, true],
+    [3600001, true],
+  ])('à %i ms du début, annulation autorisée : %s', (delai, attendu) => {
+    expect(canCancel(delai, 0)).toBe(attendu);
+  });
 });
 
-it('parseSlot : format strict YYYY-MM-DDTHH:mm interprété en UTC', () => {
-  expect(parseSlot('2030-01-02T09:00')).toBe(Date.parse('2030-01-02T09:00Z'));
-  expect(Number.isNaN(parseSlot('2030-01-02T09:00Z'))).toBe(true);
-  expect(Number.isNaN(parseSlot('2030-01-02T09:00:00'))).toBe(true);
-  expect(Number.isNaN(parseSlot('2030-01-02'))).toBe(true);
-  expect(Number.isNaN(parseSlot('2030-02-30T09:00'))).toBe(true);
-  expect(Number.isNaN(parseSlot(42))).toBe(true);
+describe('parseSlot', () => {
+  it('interprète une date valide au format strict en UTC', () => {
+    expect(parseSlot('2030-01-02T09:00')).toBe(Date.parse('2030-01-02T09:00Z'));
+  });
+
+  it.each([
+    '2030-01-02T09:00Z',
+    '2030-01-02T09:00:00',
+    '2030-01-02',
+    '2030-02-30T09:00',
+    42,
+  ])('rejette %j', (entree) => {
+    expect(Number.isNaN(parseSlot(entree))).toBe(true);
+  });
 });
 
-it('durationMinutes convertit en minutes', () => {
-  expect(durationMinutes(0, 3600000)).toBe(60);
-  expect(durationMinutes(60000, 0)).toBe(-1);
+describe('durationMinutes', () => {
+  it.each([
+    [0, h, 60],
+    [60000, 0, -1],
+  ])('de %i à %i donne %i minutes', (debut, fin, attendu) => {
+    expect(durationMinutes(debut, fin)).toBe(attendu);
+  });
 });

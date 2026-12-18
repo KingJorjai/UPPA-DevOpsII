@@ -19,43 +19,49 @@ async function remplir(page, { user, ...dates }) {
   await page.getByLabel('Salle').selectOption({ label: 'Ada Lovelace' });
 }
 
-test('affiche le formulaire', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Réserver une salle' })).toBeVisible();
-});
+test.describe('CampusBooking (interface)', () => {
+  test.describe('formulaire', () => {
+    test('affiche le formulaire', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.getByRole('heading', { name: 'Réserver une salle' })).toBeVisible();
+    });
+  });
 
-test('réserver une salle', async ({ page }) => {
-  const dates = slot(1);
-  await page.goto('/');
-  await remplir(page, { user: 'e2e-resa', ...dates });
-  await page.getByRole('button', { name: 'Réserver' }).click();
-  await expect(page.getByRole('status')).toHaveText('Réservation confirmée');
-  await expect(page.locator('#bookings li', { hasText: dates.start })).toContainText('active');
-});
+  test.describe('réservations', () => {
+    test('réserve une salle', async ({ page }) => {
+      const dates = slot(1);
+      await page.goto('/');
+      await remplir(page, { user: 'e2e-resa', ...dates });
+      await page.getByRole('button', { name: 'Réserver' }).click();
+      await expect(page.getByRole('status')).toHaveText('Réservation confirmée');
+      await expect(page.locator('#bookings li', { hasText: dates.start })).toContainText('active');
+    });
 
-test('refuser un conflit', async ({ page }) => {
-  const dates = slot(2);
-  await page.goto('/');
-  await remplir(page, { user: 'e2e-conf1', ...dates });
-  await page.getByRole('button', { name: 'Réserver' }).click();
-  await expect(page.getByRole('status')).toHaveText('Réservation confirmée');
+    test('refuse un conflit', async ({ page }) => {
+      const dates = slot(2);
+      await page.goto('/');
+      await remplir(page, { user: 'e2e-conf1', ...dates });
+      await page.getByRole('button', { name: 'Réserver' }).click();
+      await expect(page.getByRole('status')).toHaveText('Réservation confirmée');
 
-  await remplir(page, { user: 'e2e-conf2', ...dates });
-  await page.getByRole('button', { name: 'Réserver' }).click();
-  await expect(page.getByRole('status')).toHaveText('Créneau occupé');
-  await expect(page.locator('#bookings li', { hasText: dates.start })).toHaveCount(1);
-});
+      await remplir(page, { user: 'e2e-conf2', ...dates });
+      await page.getByRole('button', { name: 'Réserver' }).click();
+      await expect(page.getByRole('status')).toHaveText('Créneau occupé');
+      await expect(page.locator('#bookings li', { hasText: dates.start })).toHaveCount(1);
+    });
 
-test('annuler une réservation', async ({ page }) => {
-  const dates = slot(3);
-  await page.goto('/');
-  await remplir(page, { user: 'e2e-annul', ...dates });
-  await page.getByRole('button', { name: 'Réserver' }).click();
-  await expect(page.getByRole('status')).toHaveText('Réservation confirmée');
+    test('annule une réservation', async ({ page }) => {
+      const dates = slot(3);
+      await page.goto('/');
+      await remplir(page, { user: 'e2e-annul', ...dates });
+      await page.getByRole('button', { name: 'Réserver' }).click();
+      await expect(page.getByRole('status')).toHaveText('Réservation confirmée');
 
-  const ligne = page.locator('#bookings li', { hasText: dates.start });
-  await ligne.getByRole('button', { name: 'Annuler' }).click();
-  await expect(page.getByRole('status')).toHaveText('Réservation annulée');
-  await expect(ligne).toContainText('annulée');
-  await expect(ligne.getByRole('button', { name: 'Annuler' })).toHaveCount(0);
+      const ligne = page.locator('#bookings li', { hasText: dates.start });
+      await ligne.getByRole('button', { name: 'Annuler' }).click();
+      await expect(page.getByRole('status')).toHaveText('Réservation annulée');
+      await expect(ligne).toContainText('annulée');
+      await expect(ligne.getByRole('button', { name: 'Annuler' })).toHaveCount(0);
+    });
+  });
 });

@@ -24,6 +24,9 @@ __pycache__/
 *.fdb_latexmk
 *.synctex.gz
 
+# Outils (Playwright MCP écrit logs et téléchargements ici)
+.playwright-mcp/
+
 # Divers
 .DS_Store
 *.zip
