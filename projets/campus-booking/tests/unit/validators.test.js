@@ -3,13 +3,19 @@ import { isValidDuration, canBook, overlaps, withinHours, canCancel, parseSlot, 
 
 const h = 3600000;
 const t = (s) => Date.parse(s + 'Z');
+// Minutes depuis minuit : même unité pour toutes les bornes de chevauchement.
+const hm = (s) => { const [hh, mm] = s.split(':').map(Number); return (hh * 60 + mm) * 60000; };
 
 describe('isValidDuration', () => {
   it('accepte 60 minutes', () => expect(isValidDuration(60)).toBe(true));
 
   it.each([
+    [15, false],
     [29, false],
     [30, true],
+    [31, true],
+    [90, true],
+    [179, true],
     [180, true],
     [181, false],
   ])('pour %i minutes, renvoie %s (bornes 30 et 180 incluses)', (minutes, attendu) => {
@@ -18,8 +24,18 @@ describe('isValidDuration', () => {
 });
 
 describe('canBook', () => {
+  it('accepte exactement 8 participants pour 8 places', () => {
+    // Arrange
+    const participants = 8;
+    const capacite = 8;
+    // Act
+    const accepte = canBook(participants, capacite);
+    // Assert
+    expect(accepte).toBe(true);
+  });
+
   it.each([
-    [1, 8, true],
+    [5, 8, true],
     [8, 8, true],
     [9, 8, false],
     [0, 8, false],
@@ -45,6 +61,22 @@ describe('overlaps (intervalles semi-ouverts, adjacents autorisés)', () => {
   });
 });
 
+describe('overlaps : exercice du support S03 (créneau 10:00–12:00 réservé)', () => {
+  it.each([
+    { cas: '08:00–09:00', debut: '08:00', fin: '09:00', attendu: false },
+    { cas: '09:00–10:00', debut: '09:00', fin: '10:00', attendu: false },
+    { cas: '09:00–11:00', debut: '09:00', fin: '11:00', attendu: true },
+    { cas: '10:00–12:00', debut: '10:00', fin: '12:00', attendu: true },
+    { cas: '10:30–11:30', debut: '10:30', fin: '11:30', attendu: true },
+    { cas: '11:00–13:00', debut: '11:00', fin: '13:00', attendu: true },
+    { cas: '12:00–13:00', debut: '12:00', fin: '13:00', attendu: false },
+    { cas: '13:00–14:00', debut: '13:00', fin: '14:00', attendu: false },
+    { cas: '09:00–13:00', debut: '09:00', fin: '13:00', attendu: true },
+  ])('$cas contre 10:00–12:00 : chevauchement $attendu', ({ debut, fin, attendu }) => {
+    expect(overlaps(hm(debut), hm(fin), hm('10:00'), hm('12:00'))).toBe(attendu);
+  });
+});
+
 describe('withinHours (08:00–20:00 UTC, même jour)', () => {
   it.each([
     ['créneau complet 08:00–20:00', '2030-01-02T08:00', '2030-01-02T20:00', true],
@@ -58,11 +90,11 @@ describe('withinHours (08:00–20:00 UTC, même jour)', () => {
 
 describe('canCancel (au moins une heure avant)', () => {
   it.each([
-    [3599999, false],
-    [3600000, true],
-    [3600001, true],
-  ])('à %i ms du début, annulation autorisée : %s', (delai, attendu) => {
-    expect(canCancel(delai, 0)).toBe(attendu);
+    [59, false],
+    [60, true],
+    [61, true],
+  ])('%i minutes restantes : annulation autorisée %s', (minutes, attendu) => {
+    expect(canCancel(minutes * 60000, 0)).toBe(attendu);
   });
 });
 

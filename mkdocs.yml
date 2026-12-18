@@ -93,6 +93,8 @@ nav:
       - Pyramide de tests: theorie/pyramide-de-tests.md
       - Architecture CampusBooking: theorie/architecture-campusbooking.md
       - Règles métier: theorie/regles-metier.md
+      - Exercice code legacy: theorie/exercice-code-legacy.md
+      - Analyse statique (SonarQube): theorie/analyse-statique-sonarqube.md
   - Travaux pratiques:
       - travaux-pratiques/index.md
       - TP1 — Exploration (15 cas): travaux-pratiques/tp1-exploration.md

@@ -21,6 +21,7 @@ cp -a "$CHAP" "$DEST/pdf/chapitre-1-tests-et-qualite-logicielle.pdf"
 cp -a "$FICHA" "$DEST/pdf/fiche-s1-architecture-campusbooking.pdf"
 cp -a "$ROOT/theorie/tests-unitaires-backend/C1-2-Backend-Unit-Testing.pdf" "$DEST/pdf/tests-unitaires-backend.pdf"
 cp -a "$ROOT/theorie/chapitre-3-tests-frontend/QualiteLogicielleChapitre3-TestsFrontEnd.pdf" "$DEST/pdf/chapitre-3-tests-frontend.pdf"
+cp -a "$ROOT/theorie/tests-unitaires-isolation-mocks/S03-Isolation-Mocks-TDD-etud.pdf" "$DEST/pdf/isolation-mocks-tdd.pdf"
 cp -a "$ROOT/latex/exemples/rapport-campusbooking/informe.pdf" "$DEST/pdf/rapport-exemple-campusbooking.pdf"
 
 render() {

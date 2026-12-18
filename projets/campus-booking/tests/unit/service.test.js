@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { createService, DomainError } from '../../src/service.js';
+import { createService, validateUser, DomainError } from '../../src/service.js';
 
 // Repository simulé : même interface que src/repository.js, aucune base réelle.
 function createFakeRepository() {
@@ -26,6 +26,20 @@ function createFakeRepository() {
 const NOW = Date.parse('2030-01-01T00:00Z');
 const resa = (over = {}) => ({
   roomId: 1, user: 'alice', start: '2030-01-02T09:00', end: '2030-01-02T10:00', participants: 2, ...over,
+});
+
+describe('validateUser', () => {
+  it('accepte un identifiant valide et le renvoie', () => {
+    expect(validateUser('alice_1')).toBe('alice_1');
+  });
+
+  it('refuse un identifiant vide en levant DomainError', () => {
+    expect(() => validateUser('')).toThrow(DomainError);
+  });
+
+  it('fournit un message explicite', () => {
+    expect(() => validateUser('')).toThrow('Identifiant invalide');
+  });
 });
 
 describe('service isolé (repository simulé, horloge fixe)', () => {
